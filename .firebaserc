@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "melody-26586"
+  },
+  "targets": {
+    "melody-26586": {
+      "hosting": {
+        "main": [
+          "melodytrails"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
