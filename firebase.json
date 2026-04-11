@@ -4,6 +4,10 @@
     "public": ".",
     "ignore": [
       "firebase.json",
+      ".firebase/**",
+      ".firebaserc",
+      ".git/**",
+      "melody/**",
       "**/node_modules/**"
     ]
   }

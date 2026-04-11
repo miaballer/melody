@@ -96,13 +96,29 @@
     }
     .login-dates { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2.5rem; letter-spacing: 2px; }
     .login-label { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1rem; }
-    #name-input {
+    #name-input, #phone-input {
       width: 100%; max-width: 320px; padding: 1rem 1.25rem; border: 2px solid var(--input-border); border-radius: 16px;
       background: var(--card-bg); color: var(--text-primary); font-family: 'Outfit', sans-serif;
       font-size: 1.1rem; text-align: center; outline: none; transition: border-color 0.3s, background 0.4s;
     }
-    #name-input:focus { border-color: var(--hot-pink); }
-    #name-input::placeholder { color: var(--placeholder); }
+    #name-input:focus, #phone-input:focus { border-color: var(--hot-pink); }
+    #name-input::placeholder, #phone-input::placeholder { color: var(--placeholder); }
+    .weekend-selector {
+      display: flex; gap: 0.75rem; margin-bottom: 0.5rem; width: 100%; max-width: 340px;
+    }
+    .week-btn {
+      flex: 1; padding: 0.85rem 0.5rem; border: 2px solid var(--input-border);
+      border-radius: 14px; background: var(--card-bg); color: var(--text-muted);
+      font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.25s;
+      letter-spacing: 1px; display: flex; flex-direction: column; gap: 0.2rem;
+    }
+    .week-btn span { font-size: 0.7rem; font-weight: 400; letter-spacing: 0.5px; opacity: 0.7; }
+    .week-btn.active {
+      background: var(--gradient-main); color: #fff; border-color: transparent;
+    }
+    .week-btn.active span { opacity: 0.9; }
+
     .login-btn {
       margin-top: 1.5rem; padding: 0.9rem 3rem; border: none; border-radius: 50px;
       background: var(--gradient-main); color: #fff; font-family: 'Outfit', sans-serif;
@@ -136,6 +152,15 @@
       font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
       letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem;
     }
+    .collapsible-title {
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; user-select: none; padding: 0.25rem 0;
+    }
+    .collapsible-title .chevron {
+      font-size: 0.9rem; transition: transform 0.25s; color: var(--hot-pink);
+    }
+    #lineup-section.collapsed .chevron { transform: rotate(-90deg); }
+    #lineup-section.collapsed #lineup-body { display: none; }
 
     .weather-card {
       background: var(--gradient-card); border-radius: 20px; padding: 1.25rem 1.5rem;
@@ -149,11 +174,22 @@
     .weather-details { display: flex; gap: 1rem; margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
     .weather-loading { text-align: center; padding: 2rem; color: var(--text-muted); }
 
-    .stage-group { margin-bottom: 1.25rem; }
+    .stage-group { margin-bottom: 1rem; }
     .stage-name {
-      font-size: 0.8rem; font-weight: 700; color: var(--hot-pink);
-      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; padding-left: 0.25rem;
+      font-size: 0.85rem; font-weight: 700; color: var(--hot-pink);
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem;
+      padding: 0.5rem 0.75rem; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px;
+      transition: background 0.2s;
     }
+    .stage-name:active { transform: scale(0.995); }
+    .stage-name .chevron {
+      display: inline-block; font-size: 0.9rem; transition: transform 0.25s;
+    }
+    .stage-group.collapsed .stage-name { margin-bottom: 0; }
+    .stage-group.collapsed .stage-name .chevron { transform: rotate(-90deg); }
+    .stage-group.collapsed .stage-list { display: none; }
     .artist-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .artist-chip {
       padding: 0.5rem 0.9rem; border-radius: 50px; background: var(--chip-bg);
@@ -170,6 +206,41 @@
       border-color: var(--teal) !important;
       box-shadow: 0 0 8px rgba(0, 201, 167, 0.4);
     }
+    /* Timed Artist List */
+    .stage-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .timed-artist {
+      display: grid; grid-template-columns: 60px 1fr auto; align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.65rem 0.55rem 0.85rem; border-radius: 12px;
+      background: var(--chip-bg); border: 1px solid var(--border-color);
+      font-size: 0.85rem; transition: all 0.2s;
+    }
+    .timed-artist.headliner {
+      background: var(--chip-headliner-bg); border-color: var(--electric-purple); font-weight: 700;
+    }
+    .timed-artist.tappable .ta-name-wrap { cursor: pointer; }
+    .timed-artist.tappable:active { transform: scale(0.995); }
+    .timed-artist.faved {
+      border-color: var(--teal) !important;
+      box-shadow: 0 0 8px rgba(0, 201, 167, 0.35);
+    }
+    .ta-time { font-weight: 700; font-size: 0.78rem; color: var(--hot-pink); }
+    .ta-name { font-weight: 600; color: var(--text-primary); font-size: 0.85rem; }
+    .timed-artist.headliner .ta-name { font-weight: 800; }
+    .ta-end { font-size: 0.68rem; color: var(--text-muted); }
+    .ta-stakeout-btn {
+      border: 1px solid var(--border-color); background: var(--card-bg);
+      color: var(--text-muted); border-radius: 50%;
+      width: 28px; height: 28px; font-size: 0.85rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; flex-shrink: 0; transition: all 0.2s;
+      font-family: 'Outfit', sans-serif;
+    }
+    .ta-stakeout-btn:active { transform: scale(0.9); }
+    .ta-stakeout-btn.active {
+      background: var(--sunset-orange); border-color: var(--sunset-orange); color: #fff;
+    }
+
     .fav-hint {
       text-align: center; font-size: 0.8rem; color: var(--teal);
       margin-bottom: 0.75rem; opacity: 0.8;
@@ -179,6 +250,43 @@
     .schedule-card {
       background: var(--gradient-card); border-radius: 16px; border: 1px solid var(--border-color);
       overflow: hidden; margin-bottom: 0.75rem; transition: background 0.4s, border-color 0.4s;
+      position: relative;
+    }
+    .schedule-card.live-now {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal), 0 0 20px rgba(0, 201, 167, 0.5);
+      animation: liveGlow 2s ease-in-out infinite;
+    }
+    @keyframes liveGlow {
+      0%, 100% { box-shadow: 0 0 0 2px var(--teal), 0 0 20px rgba(0, 201, 167, 0.5); }
+      50% { box-shadow: 0 0 0 3px var(--teal), 0 0 30px rgba(0, 201, 167, 0.8); }
+    }
+    .live-badge {
+      position: absolute; top: 0.5rem; right: 0.5rem;
+      background: var(--teal); color: #000; font-size: 0.65rem; font-weight: 800;
+      padding: 0.2rem 0.5rem; border-radius: 50px; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .live-badge::before {
+      content: "●"; margin-right: 3px; animation: blink 1s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.3; } }
+
+    .sched-dismiss {
+      position: absolute; top: 0.4rem; right: 0.4rem; z-index: 2;
+      background: none; border: none; color: var(--text-muted);
+      width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+      font-size: 1.2rem; line-height: 1; font-family: 'Outfit', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sched-dismiss:hover { background: rgba(255, 45, 135, 0.15); color: var(--hot-pink); }
+    .sched-dismiss:active { transform: scale(0.9); }
+    .schedule-card.live-now .sched-dismiss { top: 2.2rem; }
+
+    .sched-stakeout-tag {
+      display: inline-block; margin-left: 0.4rem;
+      color: var(--sunset-orange); font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.5px; vertical-align: middle;
     }
     .schedule-item {
       padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem;
@@ -250,6 +358,20 @@
 
     .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.9rem; }
 
+    .album-type-tabs {
+      display: flex; gap: 0.5rem; margin-bottom: 0.5rem;
+    }
+    .album-type-btn {
+      flex: 1; padding: 0.65rem 0.5rem; border-radius: 12px;
+      border: 1px solid var(--input-border); background: var(--card-bg);
+      color: var(--text-muted); font-family: 'Outfit', sans-serif; font-size: 0.8rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .album-type-btn.active {
+      background: var(--gradient-main); color: #fff; border-color: transparent;
+    }
+
     .album-btn {
       display: flex; align-items: center; justify-content: center; gap: 0.5rem;
       width: 100%; padding: 1rem; border-radius: 16px;
@@ -263,6 +385,62 @@
       color: var(--text-muted); cursor: pointer; background: none; border: none; font-family: 'Outfit', sans-serif;
     }
     .album-change:hover { color: var(--hot-pink); }
+
+    /* Stakeout */
+    .stakeout-card {
+      background: var(--gradient-card); border-radius: 16px; border: 2px solid var(--sunset-orange);
+      padding: 1rem 1.1rem; margin-bottom: 0.5rem;
+    }
+    .stakeout-artist { font-size: 1.1rem; font-weight: 800; }
+    .stakeout-stage { font-size: 0.8rem; color: var(--hot-pink); margin-top: 2px; }
+    .stakeout-advice { font-size: 0.85rem; color: var(--text-primary); margin-top: 0.6rem; line-height: 1.4; }
+    .stakeout-arrival { font-size: 0.85rem; color: var(--sunset-orange); font-weight: 700; margin-top: 0.4rem; }
+    .stakeout-remove {
+      background: none; border: 1px solid var(--text-muted); color: var(--text-muted);
+      padding: 0.3rem 0.7rem; border-radius: 50px; font-size: 0.7rem;
+      font-family: 'Outfit', sans-serif; cursor: pointer; margin-top: 0.5rem;
+    }
+    .stakeout-picker-hint {
+      font-size: 0.8rem; color: var(--text-muted); text-align: center;
+      padding: 1.25rem 1rem; background: var(--gradient-card); border-radius: 16px;
+      border: 1px dashed var(--border-color);
+    }
+    .stakeout-pick-btn {
+      display: inline-block; padding: 0.3rem 0.7rem; border-radius: 50px;
+      border: 1px solid var(--sunset-orange); background: none; color: var(--sunset-orange);
+      font-size: 0.65rem; font-family: 'Outfit', sans-serif; font-weight: 600;
+      cursor: pointer; margin-left: 0.4rem;
+    }
+
+    /* Tips */
+    .tip-card {
+      background: var(--gradient-card); border-radius: 14px; border: 1px solid var(--border-color);
+      padding: 0.85rem 1rem; margin-bottom: 0.5rem; font-size: 0.85rem; line-height: 1.45;
+      display: flex; gap: 0.75rem; align-items: flex-start;
+    }
+    .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .tip-text { flex: 1; }
+    .tip-time { font-size: 0.7rem; color: var(--hot-pink); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .tip-body { color: var(--text-primary); margin-top: 2px; }
+    .tip-card.fyi { border-color: var(--teal); }
+    .tip-card.fyi .tip-time { color: var(--teal); }
+    .tip-dismiss {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 1.3rem; font-weight: 400; line-height: 1; cursor: pointer;
+      padding: 0 0.2rem; align-self: flex-start; flex-shrink: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+    .tip-dismiss:hover { color: var(--hot-pink); }
+    .tip-dismiss:active { transform: scale(0.9); }
+
+    /* Admin */
+    .admin-card {
+      background: var(--gradient-card); border-radius: 14px; border: 1px solid var(--border-color);
+      padding: 1rem; margin-bottom: 0.5rem;
+    }
+    .admin-count { font-size: 2rem; font-weight: 800; color: var(--teal); }
+    .admin-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .admin-users { font-size: 0.8rem; color: var(--text-primary); margin-top: 0.5rem; }
 
     /* Deals / Price Tracker */
     .deals-tabs {
@@ -319,42 +497,126 @@
     .deal-form-row select { appearance: none; }
     .deal-form-row input::placeholder { color: var(--placeholder); }
 
-    /* Festival Map */
-    .fest-map {
-      position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 16px;
+    /* Festival Map — zoomable/pannable */
+    .fest-map-wrap {
+      position: relative; width: 100%; aspect-ratio: 4/5; max-height: 70vh;
+      border-radius: 16px; background: var(--gradient-card); border: 1px solid var(--border-color);
+      overflow: hidden; margin-bottom: 0.75rem; touch-action: none; cursor: grab;
+    }
+    .fest-map-wrap:active { cursor: grabbing; }
+    .fest-map-inner {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      transform-origin: 0 0; transition: transform 0.05s linear;
+    }
+    .fest-map-inner img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      pointer-events: none; user-select: none;
+    }
+    .map-controls {
+      position: absolute; bottom: 0.75rem; right: 0.75rem; display: flex;
+      flex-direction: column; gap: 0.3rem; z-index: 10;
+    }
+    .map-ctrl-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-color);
+      background: var(--card-bg); color: var(--text-primary); font-size: 1.1rem;
+      font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .map-ctrl-btn:active { transform: scale(0.92); }
+    .map-hint {
+      position: absolute; top: 0.75rem; left: 0.75rem; padding: 0.3rem 0.6rem;
+      background: rgba(0,0,0,0.6); color: #fff; border-radius: 50px; font-size: 0.65rem;
+      pointer-events: none;
+    }
+
+    /* You Are Here marker */
+    .you-here {
+      position: absolute; width: 22px; height: 22px; margin-left: -11px; margin-top: -11px;
+      pointer-events: none; z-index: 5;
+    }
+    .you-here-dot {
+      position: absolute; inset: 5px; border-radius: 50%;
+      background: #4285F4; border: 3px solid #fff;
+      box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.5), 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .you-here-pulse {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: rgba(66, 133, 244, 0.4);
+      animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* Split Layouts */
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+    .split-row .section { padding: 0; }
+    .split-row-half {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+    .split-row-half .section { padding: 0; }
+    @media (max-width: 520px) {
+      .split-row, .split-row-half {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* Compact weather for split layout */
+    .weather-compact .weather-card {
+      flex-direction: column; align-items: flex-start; gap: 0.5rem;
+      padding: 1rem;
+    }
+    .weather-compact .weather-icon { font-size: 2.2rem; }
+    .weather-compact .weather-temp { font-size: 1.5rem; }
+    .weather-compact .weather-desc { font-size: 0.75rem; }
+    .weather-compact .weather-details { gap: 0.6rem; font-size: 0.7rem; }
+
+    /* Now Playing widget */
+    .now-playing {
+      margin-top: 0.75rem;
       background: var(--gradient-card); border: 1px solid var(--border-color);
-      overflow: hidden; margin-bottom: 0.75rem;
+      border-radius: 16px; padding: 0.85rem 1rem;
     }
-    .map-stage {
-      position: absolute; text-align: center; font-size: 0.55rem; font-weight: 700;
-      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
-      cursor: pointer; transition: color 0.2s;
+    .np-title {
+      font-size: 0.65rem; font-weight: 700; color: var(--teal);
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.35rem;
     }
-    .map-stage .dot {
-      width: 10px; height: 10px; border-radius: 50%; margin: 0 auto 2px;
-      background: var(--electric-purple); border: 2px solid var(--border-color);
+    .np-title::before {
+      content: "●"; color: var(--teal); animation: blink 1.2s infinite;
     }
-    .map-vendor {
-      position: absolute; text-align: center; font-size: 0.5rem; font-weight: 600;
-      color: var(--teal); cursor: pointer;
+    .np-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .np-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: center;
+      font-size: 0.72rem;
     }
-    .map-vendor .dot {
-      width: 8px; height: 8px; border-radius: 50%; margin: 0 auto 1px;
-      background: var(--teal); opacity: 0.8;
+    .np-stage { color: var(--hot-pink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .np-artist { color: var(--text-primary); font-weight: 500; text-align: right; }
+    .np-artist.empty { color: var(--text-muted); opacity: 0.5; }
+
+    /* Compact lineup container for 2/3 column */
+    .lineup-compact #lineup-container { max-height: 60vh; overflow-y: auto; }
+    .lineup-compact .stage-list { gap: 0.3rem; }
+    .lineup-compact .timed-artist {
+      padding: 0.45rem 0.5rem 0.45rem 0.7rem;
+      grid-template-columns: 48px 1fr auto;
+      gap: 0.3rem;
+      font-size: 0.78rem;
     }
-    .map-vendor .map-price {
-      font-size: 0.6rem; font-weight: 800; color: var(--teal);
-    }
-    .map-legend {
-      display: flex; gap: 1rem; justify-content: center; font-size: 0.7rem;
-      color: var(--text-muted); margin-bottom: 0.5rem;
-    }
-    .map-legend span::before {
-      content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      margin-right: 4px; vertical-align: middle;
-    }
-    .map-legend .leg-stage::before { background: var(--electric-purple); }
-    .map-legend .leg-food::before { background: var(--teal); }
+    .lineup-compact .ta-time { font-size: 0.72rem; }
+    .lineup-compact .ta-name { font-size: 0.78rem; }
+    .lineup-compact .ta-end { font-size: 0.62rem; }
+    .lineup-compact .ta-stakeout-btn { width: 24px; height: 24px; font-size: 0.75rem; }
+    .lineup-compact .stage-name { font-size: 0.72rem; padding: 0.4rem 0.6rem; }
 
     /* Venmo Tip Button */
     .tip-btn {
@@ -384,9 +646,17 @@
 
 <div id="login-screen">
   <div class="login-logo">COACHELLA</div>
-  <div class="login-dates">APR 17 - 19 &middot; 2026</div>
-  <div class="login-label">What's your name?</div>
-  <input type="text" id="name-input" placeholder="Enter your name" maxlength="20" autocomplete="off">
+  <div class="login-dates">2026</div>
+  <div class="login-label">Pick your weekend</div>
+  <div class="weekend-selector">
+    <button class="week-btn active" id="week-btn-0" onclick="selectWeekend(0)">WEEKEND 1<span>Apr 10 - 12</span></button>
+    <button class="week-btn" id="week-btn-1" onclick="selectWeekend(1)">WEEKEND 2<span>Apr 17 - 19</span></button>
+  </div>
+  <div class="login-label" style="margin-top:1.5rem;">What's your name?</div>
+  <input type="text" id="name-input" placeholder="Your name" maxlength="20" autocomplete="off">
+  <div class="login-label" style="margin-top:1rem;">Phone number</div>
+  <input type="tel" id="phone-input" placeholder="(555) 555-5555" maxlength="20" autocomplete="off">
+  <div style="color:var(--text-muted); font-size:0.7rem; margin-top:0.5rem; text-align:center; max-width:320px;">Your phone number is your password — keeps your data tied to you and prevents duplicate logins.</div>
   <button class="login-btn" onclick="handleLogin()">LET'S GO</button>
 </div>
 
@@ -396,55 +666,81 @@
     <div class="top-bar-user" id="user-name-display" onclick="logout()"></div>
   </div>
 
-  <div class="day-tabs">
-    <button class="day-tab active" onclick="switchDay(0)">FRI<span>Apr 17</span></button>
-    <button class="day-tab" onclick="switchDay(1)">SAT<span>Apr 18</span></button>
-    <button class="day-tab" onclick="switchDay(2)">SUN<span>Apr 19</span></button>
+  <div class="day-tabs" id="day-tabs-container">
+    <button class="day-tab active" onclick="switchDay(0)"><span class="day-name">FRI</span><span class="day-date">Apr 17</span></button>
+    <button class="day-tab" onclick="switchDay(1)"><span class="day-name">SAT</span><span class="day-date">Apr 18</span></button>
+    <button class="day-tab" onclick="switchDay(2)"><span class="day-name">SUN</span><span class="day-date">Apr 19</span></button>
   </div>
 
+  <!-- Top row: Weather (1/3) + Today's Lineup (2/3) -->
+  <div class="split-row">
+    <div class="section weather-compact">
+      <div class="section-title">Weather · Indio</div>
+      <div id="weather-container"><div class="weather-loading">Loading weather...</div></div>
+      <div class="now-playing">
+        <div class="np-title">Now Playing</div>
+        <div class="np-list" id="np-list"></div>
+      </div>
+    </div>
+
+    <div class="section lineup-compact" id="lineup-section">
+      <div class="section-title collapsible-title" onclick="toggleLineupSection()">
+        <span>Today's Lineup</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div id="lineup-body">
+        <div id="fav-hint" class="fav-hint" style="display:none;">Tap artists to add them to your schedule</div>
+        <div id="lineup-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Venue Map -->
   <div class="section">
-    <div class="section-title">Weather in Indio, CA</div>
-    <div id="weather-container"><div class="weather-loading">Loading weather...</div></div>
+    <div class="section-title">Venue Map</div>
+    <div class="fest-map-wrap" id="fest-map-wrap">
+      <div class="map-hint">Pinch or use +/− to zoom • Drag to pan</div>
+      <div class="fest-map-inner" id="fest-map-inner">
+        <img src="venue-map.jpg" alt="Coachella 2026 Venue Map" draggable="false"
+             onerror="this.style.display='none';document.getElementById('map-error').style.display='block';">
+        <div id="you-are-here" class="you-here" style="display:none;">
+          <div class="you-here-pulse"></div>
+          <div class="you-here-dot"></div>
+        </div>
+      </div>
+      <div id="map-error" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center; padding:1.5rem; text-align:center; color:var(--text-muted); font-size:0.85rem;">
+        Map not loaded. Make sure <code>venue-map.jpg</code> is in your project folder and you've redeployed.
+      </div>
+      <button class="map-ctrl-btn" id="loc-btn" onclick="enableLocation()" style="position:absolute; bottom:0.75rem; left:0.75rem; z-index:10;" title="Show my location">📍</button>
+      <div class="map-controls">
+        <button class="map-ctrl-btn" onclick="mapZoom(1.3)">+</button>
+        <button class="map-ctrl-btn" onclick="mapZoom(1/1.3)">−</button>
+        <button class="map-ctrl-btn" onclick="mapReset()" style="font-size:0.7rem;">↺</button>
+      </div>
+    </div>
   </div>
 
-  <!-- My Schedule (Mia only) -->
+  <!-- My Schedule -->
   <div class="section" id="schedule-section" style="display:none;">
     <div class="section-title">My Schedule</div>
     <div id="schedule-container"></div>
   </div>
 
+  <!-- Stakeout (front-row plan) -->
   <div class="section">
-    <div class="section-title">Today's Lineup</div>
-    <div id="fav-hint" class="fav-hint" style="display:none;">Tap artists to add them to your schedule</div>
-    <div id="lineup-container"></div>
+    <div class="section-title">Today's Stakeout 🎯</div>
+    <div id="stakeout-container"></div>
+  </div>
+
+  <!-- Admin Panel (miabella only) -->
+  <div class="section" id="admin-section" style="display:none;">
+    <div class="section-title">Admin — Live Users</div>
+    <div id="admin-container"></div>
   </div>
 
   <!-- Deals / Price Tracker -->
   <div class="section">
     <div class="section-title">Food &amp; Drink Deals</div>
-
-    <!-- Festival Map -->
-    <div class="map-legend">
-      <span class="leg-stage">Stages</span>
-      <span class="leg-food">Food / Drink</span>
-    </div>
-    <div class="fest-map" id="fest-map">
-      <!-- Stages -->
-      <div class="map-stage" style="top:12%;left:18%"><div class="dot"></div>Coachella</div>
-      <div class="map-stage" style="top:12%;left:40%"><div class="dot"></div>Outdoor</div>
-      <div class="map-stage" style="top:35%;left:28%"><div class="dot"></div>Gobi</div>
-      <div class="map-stage" style="top:35%;left:48%"><div class="dot"></div>Mojave</div>
-      <div class="map-stage" style="top:58%;left:65%"><div class="dot"></div>Sahara</div>
-      <div class="map-stage" style="top:45%;left:15%"><div class="dot"></div>Sonora</div>
-      <div class="map-stage" style="top:70%;left:38%"><div class="dot"></div>Yuma</div>
-      <!-- Vendor Areas -->
-      <div class="map-vendor" style="top:22%;left:62%" onclick="filterByZone('Terrace')"><div class="dot"></div>Terrace</div>
-      <div class="map-vendor" style="top:50%;left:38%" onclick="filterByZone('Main Food')"><div class="dot"></div>Main Food</div>
-      <div class="map-vendor" style="top:75%;left:58%" onclick="filterByZone('Beer Barn')"><div class="dot"></div>Beer Barn</div>
-      <div class="map-vendor" style="top:80%;left:20%" onclick="filterByZone('Indio Central')"><div class="dot"></div>Indio Central</div>
-      <div class="map-vendor" style="top:60%;left:85%" onclick="filterByZone('Rose Garden')"><div class="dot"></div>Rose Garden</div>
-      <div class="map-vendor" style="top:30%;left:78%" onclick="filterByZone('Craft Beer')"><div class="dot"></div>Craft Beer</div>
-    </div>
 
     <!-- Category Filter -->
     <div class="deals-tabs" id="deal-cats">
@@ -487,27 +783,39 @@
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-title">Shared Photos</div>
-    <a href="" id="album-link" target="_blank" rel="noopener" class="album-btn" style="display:none;">Open Shared Album</a>
-    <div id="album-setup" class="add-moment-card" style="text-align:center;">
-      <div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.75rem;">Paste your shared Google Photos album link</div>
-      <input type="url" id="album-url-input" placeholder="https://photos.app.goo.gl/..." style="width:100%; padding:0.75rem; border:1px solid var(--input-border); border-radius:12px; background:var(--input-bg); color:var(--text-primary); font-family:'Outfit',sans-serif; font-size:0.9rem; outline:none;">
-      <button class="save-moment-btn" onclick="saveAlbumLink()" style="margin-top:0.75rem;">Save Link</button>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">Shared Moments</div>
-    <div class="add-moment-card">
-      <textarea id="moment-text" placeholder="What just happened? Capture the vibe..."></textarea>
-      <div class="photo-upload-area" id="photo-area">
-        <input type="file" accept="image/*" capture="environment" id="photo-input" onchange="handlePhoto(event)">
-        <div class="photo-upload-label" id="photo-label"><span class="icon">📸</span>Tap to add a photo</div>
+  <!-- Photos + Moments split row -->
+  <div class="split-row-half">
+    <div class="section">
+      <div class="section-title">Shared Photos</div>
+      <a href="" id="album-link" target="_blank" rel="noopener" class="album-btn" style="display:none;">Open Shared Album</a>
+      <div id="album-setup" class="add-moment-card" style="text-align:center;">
+        <div style="color:var(--text-muted); font-size:0.85rem; margin-bottom:0.75rem;">Connect a shared album</div>
+        <div class="album-type-tabs">
+          <button class="album-type-btn active" data-type="google" onclick="setAlbumType('google')">
+            <span style="font-size:1.05rem;">📷</span> Google
+          </button>
+          <button class="album-type-btn" data-type="iphone" onclick="setAlbumType('iphone')">
+            <span style="font-size:1.05rem;">📱</span> iCloud
+          </button>
+        </div>
+        <input type="url" id="album-url-input" placeholder="Paste album link..." style="width:100%; padding:0.65rem; border:1px solid var(--input-border); border-radius:12px; background:var(--input-bg); color:var(--text-primary); font-family:'Outfit',sans-serif; font-size:0.8rem; outline:none; margin-top:0.5rem;">
+        <div id="album-help" style="font-size:0.65rem; color:var(--text-muted); margin-top:0.5rem; line-height:1.4;">Open Google Photos → Library → New shared album → Share → Copy link.</div>
+        <button class="save-moment-btn" onclick="saveAlbumLink()" style="margin-top:0.75rem;">Save Link</button>
       </div>
-      <button class="save-moment-btn" id="save-btn" onclick="saveMoment()">Save Moment</button>
     </div>
-    <div class="moments-list" id="moments-container"></div>
+
+    <div class="section">
+      <div class="section-title">Shared Moments</div>
+      <div class="add-moment-card">
+        <textarea id="moment-text" placeholder="Capture the vibe..."></textarea>
+        <div class="photo-upload-area" id="photo-area">
+          <input type="file" accept="image/*" capture="environment" id="photo-input" onchange="handlePhoto(event)">
+          <div class="photo-upload-label" id="photo-label"><span class="icon">📸</span>Add photo</div>
+        </div>
+        <button class="save-moment-btn" id="save-btn" onclick="saveMoment()">Save</button>
+      </div>
+      <div class="moments-list" id="moments-container"></div>
+    </div>
   </div>
 
   <!-- Venmo Tip -->
@@ -595,155 +903,198 @@
 
   // ── SET TIMES DATA ── Weekend 2 (same schedule as W1, with W2 Quasar + Jack White)
   const SET_TIMES = [
-    [ // FRIDAY Apr 17
-      { artist: "Sahar Z", stage: "Yuma", start: "1:00 PM", end: "2:00 PM" },
-      { artist: "Jessica Brankka", stage: "Yuma", start: "2:00 PM", end: "3:15 PM" },
-      { artist: "Febuary", stage: "Sonora", start: "2:15 PM", end: "2:45 PM" },
-      { artist: "Carolina Durante", stage: "Sonora", start: "3:05 PM", end: "3:50 PM" },
-      { artist: "Arodes", stage: "Yuma", start: "3:15 PM", end: "4:30 PM" },
-      { artist: "Bob Baker Marionettes", stage: "Gobi", start: "3:55 PM", end: "4:35 PM" },
-      { artist: "Youna", stage: "Sahara", start: "4:00 PM", end: "4:50 PM" },
-      { artist: "Cachirula & Loojan", stage: "Sonora", start: "4:10 PM", end: "4:55 PM" },
-      { artist: "Blood Orange", stage: "Coachella Stage", start: "4:10 PM", end: "4:55 PM" },
-      { artist: "CMAT", stage: "Mojave", start: "4:25 PM", end: "5:10 PM" },
-      { artist: "Chloé Caillet x Rossi", stage: "Yuma", start: "4:30 PM", end: "5:45 PM" },
-      { artist: "Dabeull", stage: "Outdoor Theatre", start: "4:40 PM", end: "5:25 PM" },
-      { artist: "NewDad", stage: "Gobi", start: "5:00 PM", end: "5:45 PM" },
-      { artist: "HUGEL", stage: "Sahara", start: "5:05 PM", end: "5:55 PM" },
-      { artist: "The Two Lips", stage: "Sonora", start: "5:15 PM", end: "6:00 PM" },
-      { artist: "Foster the People", stage: "Coachella Stage", start: "5:20 PM", end: "6:05 PM" },
-      { artist: "Slayyyter", stage: "Mojave", start: "5:35 PM", end: "6:20 PM" },
-      { artist: "Prospa", stage: "Yuma", start: "5:45 PM", end: "7:00 PM" },
-      { artist: "BINI", stage: "Outdoor Theatre", start: "5:50 PM", end: "6:40 PM" },
-      { artist: "Marlon Hoffstadt", stage: "Sahara", start: "6:10 PM", end: "7:10 PM" },
-      { artist: "Joyce Manor", stage: "Gobi", start: "6:10 PM", end: "6:55 PM" },
-      { artist: "Ninajirachi", stage: "Sonora", start: "6:20 PM", end: "7:05 PM" },
-      { artist: "Teddy Swims", stage: "Coachella Stage", start: "6:35 PM", end: "7:20 PM" },
-      { artist: "Devo", stage: "Mojave", start: "6:45 PM", end: "7:35 PM" },
-      { artist: "Groove Armada", stage: "Yuma", start: "7:00 PM", end: "8:30 PM" },
-      { artist: "Ethel Cain", stage: "Outdoor Theatre", start: "7:10 PM", end: "8:00 PM" },
-      { artist: "Lykke Li", stage: "Gobi", start: "7:20 PM", end: "8:05 PM" },
-      { artist: "Fleshwater", stage: "Sonora", start: "7:25 PM", end: "8:10 PM" },
-      { artist: "Levity", stage: "Sahara", start: "7:35 PM", end: "8:35 PM" },
-      { artist: "Holly Humberstone", stage: "Mojave", start: "8:00 PM", end: "8:50 PM" },
-      { artist: "The xx", stage: "Coachella Stage", start: "8:00 PM", end: "9:00 PM" },
-      { artist: "KATSEYE", stage: "Sahara", start: "8:00 PM", end: "9:00 PM" },
-      { artist: "Wednesday", stage: "Sonora", start: "8:30 PM", end: "9:15 PM" },
-      { artist: "fakemink", stage: "Gobi", start: "8:30 PM", end: "9:20 PM" },
-      { artist: "Max Dean x Luke Dean", stage: "Yuma", start: "8:30 PM", end: "9:45 PM" },
-      { artist: "Turnstile", stage: "Outdoor Theatre", start: "8:55 PM", end: "9:45 PM" },
-      { artist: "Moby", stage: "Mojave", start: "9:15 PM", end: "10:15 PM" },
-      { artist: "Hot Mulligan", stage: "Sonora", start: "9:35 PM", end: "10:20 PM" },
-      { artist: "Sabrina Carpenter", stage: "Coachella Stage", start: "9:45 PM", end: "11:00 PM" },
-      { artist: "Creepy Nuts", stage: "Gobi", start: "9:45 PM", end: "10:35 PM" },
-      { artist: "Max Styler", stage: "Yuma", start: "9:45 PM", end: "10:45 PM" },
-      { artist: "Central Cee", stage: "Sahara", start: "10:10 PM", end: "11:00 PM" },
-      { artist: "Disclosure", stage: "Outdoor Theatre", start: "10:40 PM", end: "11:50 PM" },
-      { artist: "Ethel Cain", stage: "Outdoor Theatre", start: "10:35 PM", end: "11:25 PM" },
-      { artist: "Dijon", stage: "Mojave", start: "10:40 PM", end: "11:30 PM" },
-      { artist: "Gordo", stage: "Yuma", start: "10:45 PM", end: "11:45 PM" },
-      { artist: "Not For Radio", stage: "Sonora", start: "10:45 PM", end: "11:30 PM" },
-      { artist: "Joost", stage: "Gobi", start: "11:00 PM", end: "11:50 PM" },
-      { artist: "Sexyy Red", stage: "Sahara", start: "11:25 PM", end: "12:15 AM" },
-      { artist: "Kettama", stage: "Yuma", start: "11:45 PM", end: "1:00 AM" },
-      { artist: "Anyma presents Æden", stage: "Coachella Stage", start: "11:50 PM", end: "1:00 AM" },
-      { artist: "Blood Orange", stage: "Coachella Stage", start: "11:55 PM", end: "12:45 AM" },
+    [ // FRIDAY
+      // Coachella Stage
+      { artist: "Record Safari", stage: "Coachella Stage", start: "4:15 PM", end: "5:10 PM" },
+      { artist: "Teddy Swims", stage: "Coachella Stage", start: "5:30 PM", end: "6:45 PM" },
+      { artist: "The xx", stage: "Coachella Stage", start: "7:00 PM", end: "8:55 PM" },
+      { artist: "Sabrina Carpenter", stage: "Coachella Stage", start: "9:05 PM", end: "10:35 PM" },
+      { artist: "Anyma presents Æden", stage: "Coachella Stage", start: "12:00 AM", end: "1:30 AM" },
+      // Outdoor Theatre
+      { artist: "Tiffany Tyson", stage: "Outdoor Theatre", start: "2:50 PM", end: "3:40 PM" },
+      { artist: "Dabeull", stage: "Outdoor Theatre", start: "4:00 PM", end: "5:10 PM" },
+      { artist: "Lykke Li", stage: "Outdoor Theatre", start: "5:20 PM", end: "6:30 PM" },
+      { artist: "Dijon", stage: "Outdoor Theatre", start: "6:40 PM", end: "7:55 PM" },
+      { artist: "Turnstile", stage: "Outdoor Theatre", start: "8:05 PM", end: "9:15 PM" },
+      { artist: "Disclosure", stage: "Outdoor Theatre", start: "10:35 PM", end: "11:50 PM" },
+      // Sahara
+      { artist: "Massio", stage: "Sahara", start: "2:30 PM", end: "3:35 PM" },
+      { artist: "Youna", stage: "Sahara", start: "3:45 PM", end: "4:40 PM" },
+      { artist: "HUGEL", stage: "Sahara", start: "4:50 PM", end: "6:05 PM" },
+      { artist: "Marlon Hoffstadt", stage: "Sahara", start: "6:15 PM", end: "7:50 PM" },
+      { artist: "KATSEYE", stage: "Sahara", start: "8:00 PM", end: "9:05 PM" },
+      { artist: "Levity", stage: "Sahara", start: "9:15 PM", end: "10:40 PM" },
+      { artist: "Swae Lee", stage: "Sahara", start: "10:50 PM", end: "11:55 PM" },
+      { artist: "Sexyy Red", stage: "Sahara", start: "12:05 AM", end: "1:05 AM" },
+      // Mojave
+      { artist: "Novasoul", stage: "Mojave", start: "2:00 PM", end: "2:50 PM" },
+      { artist: "Slayyyter", stage: "Mojave", start: "3:00 PM", end: "4:05 PM" },
+      { artist: "BINI", stage: "Mojave", start: "4:15 PM", end: "5:20 PM" },
+      { artist: "Central Cee", stage: "Mojave", start: "5:30 PM", end: "6:35 PM" },
+      { artist: "Devo", stage: "Mojave", start: "6:45 PM", end: "8:00 PM" },
+      { artist: "Moby", stage: "Mojave", start: "8:10 PM", end: "10:25 PM" },
+      { artist: "Ethel Cain", stage: "Mojave", start: "10:35 PM", end: "11:45 PM" },
+      { artist: "Blood Orange", stage: "Mojave", start: "11:55 PM", end: "12:55 AM" },
+      // Gobi
+      { artist: "Cahuilla Bird Singers and Dancers", stage: "Gobi", start: "2:15 PM", end: "2:45 PM" },
+      { artist: "Bob Baker Marionettes", stage: "Gobi", start: "2:55 PM", end: "3:50 PM" },
+      { artist: "NewDad", stage: "Gobi", start: "4:00 PM", end: "5:00 PM" },
+      { artist: "Joyce Manor", stage: "Gobi", start: "5:10 PM", end: "6:05 PM" },
+      { artist: "CMAT", stage: "Gobi", start: "6:15 PM", end: "7:10 PM" },
+      { artist: "fakemink", stage: "Gobi", start: "7:20 PM", end: "8:15 PM" },
+      { artist: "Holly Humberstone", stage: "Gobi", start: "8:25 PM", end: "9:40 PM" },
+      { artist: "Joost", stage: "Gobi", start: "9:50 PM", end: "10:55 PM" },
+      { artist: "Creepy Nuts", stage: "Gobi", start: "11:05 PM", end: "12:05 AM" },
+      // Sonora
+      { artist: "Doom Dave", stage: "Sonora", start: "1:00 PM", end: "1:30 PM" },
+      { artist: "Febuary", stage: "Sonora", start: "1:40 PM", end: "2:25 PM" },
+      { artist: "Carolina Durante", stage: "Sonora", start: "2:35 PM", end: "3:30 PM" },
+      { artist: "Wednesday", stage: "Sonora", start: "3:40 PM", end: "4:40 PM" },
+      { artist: "Fleshwater", stage: "Sonora", start: "4:50 PM", end: "5:50 PM" },
+      { artist: "The Two Lips", stage: "Sonora", start: "6:00 PM", end: "7:00 PM" },
+      { artist: "Ninajirachi", stage: "Sonora", start: "7:10 PM", end: "8:15 PM" },
+      { artist: "Cachirula & Loojan", stage: "Sonora", start: "8:25 PM", end: "9:50 PM" },
+      { artist: "Hot Mulligan", stage: "Sonora", start: "10:00 PM", end: "11:40 PM" },
+      { artist: "Not For Radio", stage: "Sonora", start: "11:50 PM", end: "12:50 AM" },
+      // Yuma
+      { artist: "Sahar Z", stage: "Yuma", start: "1:00 PM", end: "1:40 PM" },
+      { artist: "Jessica Brankka", stage: "Yuma", start: "1:45 PM", end: "2:40 PM" },
+      { artist: "Arodes", stage: "Yuma", start: "2:45 PM", end: "3:40 PM" },
+      { artist: "Groove Armada", stage: "Yuma", start: "3:45 PM", end: "4:40 PM" },
+      { artist: "Rossi. x Chloé Caillet", stage: "Yuma", start: "4:45 PM", end: "5:55 PM" },
+      { artist: "Kettama", stage: "Yuma", start: "6:00 PM", end: "7:10 PM" },
+      { artist: "Prospa", stage: "Yuma", start: "7:15 PM", end: "8:25 PM" },
+      { artist: "Max Dean x Luke Dean", stage: "Yuma", start: "8:30 PM", end: "9:40 PM" },
+      { artist: "Max Styler", stage: "Yuma", start: "9:45 PM", end: "11:10 PM" },
+      { artist: "Gordo", stage: "Yuma", start: "11:15 PM", end: "1:00 AM" },
+      // Quasar
+      { artist: "Tiga", stage: "Quasar", start: "5:00 PM", end: "6:45 PM" },
+      { artist: "Deep Dish", stage: "Quasar", start: "7:00 PM", end: "8:45 PM" },
+      { artist: "PAWSA", stage: "Quasar", start: "9:00 PM", end: "11:00 PM" },
     ],
-    [ // SATURDAY Apr 18
-      { artist: "Yamagucci", stage: "Yuma", start: "1:00 PM", end: "2:00 PM" },
-      { artist: "GENESI", stage: "Yuma", start: "2:00 PM", end: "3:00 PM" },
-      { artist: "Die Spitz", stage: "Sonora", start: "2:15 PM", end: "2:45 PM" },
-      { artist: "Jack White", stage: "Mojave", start: "3:00 PM", end: "3:45 PM" },
-      { artist: "Riordan", stage: "Yuma", start: "3:00 PM", end: "4:00 PM" },
-      { artist: "Freak Slug", stage: "Sonora", start: "3:05 PM", end: "3:45 PM" },
-      { artist: "ZULAN", stage: "Sahara", start: "4:00 PM", end: "5:00 PM" },
-      { artist: "Los Hermanos Flores", stage: "Outdoor Theatre", start: "4:00 PM", end: "4:45 PM" },
-      { artist: "SOSA", stage: "Yuma", start: "4:00 PM", end: "5:15 PM" },
-      { artist: "Ecca Vandal", stage: "Sonora", start: "4:05 PM", end: "4:45 PM" },
-      { artist: "Noga Erez", stage: "Coachella Stage", start: "4:35 PM", end: "5:20 PM" },
-      { artist: "WHATMORE", stage: "Gobi", start: "4:50 PM", end: "5:35 PM" },
-      { artist: "Mind Enterprises", stage: "Sonora", start: "5:05 PM", end: "5:50 PM" },
-      { artist: "Royel Otis", stage: "Outdoor Theatre", start: "5:10 PM", end: "6:00 PM" },
-      { artist: "Hamdi", stage: "Sahara", start: "5:15 PM", end: "6:15 PM" },
-      { artist: "Mahmut Orhan", stage: "Yuma", start: "5:15 PM", end: "6:30 PM" },
-      { artist: "Luísa Sonza", stage: "Mojave", start: "5:25 PM", end: "6:10 PM" },
-      { artist: "Addison Rae", stage: "Coachella Stage", start: "5:55 PM", end: "6:40 PM" },
-      { artist: "Geese", stage: "Gobi", start: "6:00 PM", end: "6:45 PM" },
-      { artist: "Ceremony", stage: "Sonora", start: "6:10 PM", end: "6:50 PM" },
-      { artist: "Fujii Kaze", stage: "Mojave", start: "6:35 PM", end: "7:25 PM" },
-      { artist: "¥ØU$UK€ ¥UK1MAT$U", stage: "Sahara", start: "6:35 PM", end: "7:35 PM" },
-      { artist: "PinkPantheress", stage: "Outdoor Theatre", start: "6:40 PM", end: "7:30 PM" },
-      { artist: "Bedouin", stage: "Yuma", start: "6:30 PM", end: "7:45 PM" },
-      { artist: "54 Ultra", stage: "Sonora", start: "7:10 PM", end: "7:50 PM" },
-      { artist: "Blondshell", stage: "Gobi", start: "7:10 PM", end: "7:55 PM" },
-      { artist: "GIVEON", stage: "Coachella Stage", start: "7:25 PM", end: "8:15 PM" },
-      { artist: "Alex G", stage: "Mojave", start: "7:50 PM", end: "8:40 PM" },
+    [ // SATURDAY
+      // Coachella Stage
+      { artist: "Jaqck Glam", stage: "Coachella Stage", start: "4:15 PM", end: "5:20 PM" },
+      { artist: "Addison Rae", stage: "Coachella Stage", start: "5:30 PM", end: "6:50 PM" },
+      { artist: "GIVEON", stage: "Coachella Stage", start: "7:00 PM", end: "8:50 PM" },
+      { artist: "The Strokes", stage: "Coachella Stage", start: "9:00 PM", end: "10:15 PM" },
+      { artist: "Justin Bieber", stage: "Coachella Stage", start: "11:25 PM", end: "1:00 AM" },
+      // Outdoor Theatre
+      { artist: "Blondshell", stage: "Outdoor Theatre", start: "2:40 PM", end: "3:45 PM" },
+      { artist: "Los Hermanos Flores", stage: "Outdoor Theatre", start: "3:55 PM", end: "5:00 PM" },
+      { artist: "Alex G", stage: "Outdoor Theatre", start: "5:10 PM", end: "6:55 PM" },
+      { artist: "SOMBR", stage: "Outdoor Theatre", start: "7:05 PM", end: "8:20 PM" },
+      { artist: "Labrinth", stage: "Outdoor Theatre", start: "8:30 PM", end: "10:10 PM" },
+      { artist: "David Byrne", stage: "Outdoor Theatre", start: "10:20 PM", end: "11:30 PM" },
+      // Sahara
+      { artist: "Seek-One", stage: "Sahara", start: "2:00 PM", end: "2:40 PM" },
+      { artist: "TEED", stage: "Sahara", start: "2:50 PM", end: "3:50 PM" },
+      { artist: "ZULAN", stage: "Sahara", start: "4:00 PM", end: "4:50 PM" },
+      { artist: "Hamdi", stage: "Sahara", start: "5:00 PM", end: "6:05 PM" },
+      { artist: "¥ØU$UK€ ¥UK1MAT$U", stage: "Sahara", start: "6:15 PM", end: "7:50 PM" },
       { artist: "Nine Inch Noize", stage: "Sahara", start: "8:00 PM", end: "9:00 PM" },
-      { artist: "rusowsky", stage: "Sonora", start: "8:10 PM", end: "8:50 PM" },
-      { artist: "SOMBR", stage: "Outdoor Theatre", start: "8:15 PM", end: "9:05 PM" },
-      { artist: "BIA", stage: "Gobi", start: "8:20 PM", end: "9:10 PM" },
-      { artist: "Ben Sterling", stage: "Yuma", start: "7:45 PM", end: "9:00 PM" },
-      { artist: "Labrinth", stage: "Outdoor Theatre", start: "8:30 PM", end: "9:20 PM" },
-      { artist: "The Strokes", stage: "Coachella Stage", start: "9:05 PM", end: "10:20 PM" },
-      { artist: "Swae Lee", stage: "Mojave", start: "9:05 PM", end: "9:55 PM" },
-      { artist: "Lambrini Girls", stage: "Sonora", start: "9:15 PM", end: "10:00 PM" },
-      { artist: "Taemin", stage: "Sahara", start: "9:25 PM", end: "10:10 PM" },
-      { artist: "Davido", stage: "Gobi", start: "9:35 PM", end: "10:25 PM" },
-      { artist: "Armin van Buuren x Adam Beyer", stage: "Yuma", start: "9:00 PM", end: "11:00 PM" },
-      { artist: "David Byrne", stage: "Mojave", start: "10:20 PM", end: "11:20 PM" },
-      { artist: "Interpol", stage: "Mojave", start: "10:15 PM", end: "11:15 PM" },
-      { artist: "Adriatique", stage: "Sahara", start: "10:35 PM", end: "11:35 PM" },
-      { artist: "Boys Noize", stage: "Yuma", start: "11:00 PM", end: "1:00 AM" },
-      { artist: "Justin Bieber", stage: "Coachella Stage", start: "11:20 PM", end: "1:00 AM" },
-      { artist: "REZZ", stage: "Sahara", start: "12:00 AM", end: "1:00 AM" },
+      { artist: "REZZ", stage: "Sahara", start: "9:10 PM", end: "10:20 PM" },
+      { artist: "Adriatique", stage: "Sahara", start: "10:30 PM", end: "11:45 PM" },
+      { artist: "Worship", stage: "Sahara", start: "11:55 PM", end: "1:00 AM" },
+      // Mojave
+      { artist: "Jack White", stage: "Mojave", start: "3:00 PM", end: "4:20 PM" },
+      { artist: "Fujii Kaze", stage: "Mojave", start: "4:30 PM", end: "5:40 PM" },
+      { artist: "Royel Otis", stage: "Mojave", start: "5:50 PM", end: "7:20 PM" },
+      { artist: "Taemin", stage: "Mojave", start: "7:30 PM", end: "8:45 PM" },
+      { artist: "PinkPantheress", stage: "Mojave", start: "8:55 PM", end: "10:05 PM" },
+      { artist: "Interpol", stage: "Mojave", start: "10:15 PM", end: "11:30 PM" },
+      // Gobi
+      { artist: "Noga Erez", stage: "Gobi", start: "2:05 PM", end: "3:55 PM" },
+      { artist: "WHATMORE", stage: "Gobi", start: "4:05 PM", end: "5:00 PM" },
+      { artist: "Luísa Sonza", stage: "Gobi", start: "5:10 PM", end: "6:05 PM" },
+      { artist: "Geese", stage: "Gobi", start: "6:15 PM", end: "7:40 PM" },
+      { artist: "Davido", stage: "Gobi", start: "7:50 PM", end: "8:50 PM" },
+      { artist: "BIA", stage: "Gobi", start: "9:00 PM", end: "10:00 PM" },
+      { artist: "Morat", stage: "Gobi", start: "10:10 PM", end: "11:15 PM" },
+      // Sonora
+      { artist: "Triste Juventud", stage: "Sonora", start: "1:00 PM", end: "1:50 PM" },
+      { artist: "Die Spitz", stage: "Sonora", start: "2:00 PM", end: "3:00 PM" },
+      { artist: "Freak Slug", stage: "Sonora", start: "3:10 PM", end: "4:10 PM" },
+      { artist: "Ecca Vandal", stage: "Sonora", start: "4:20 PM", end: "5:20 PM" },
+      { artist: "Ceremony", stage: "Sonora", start: "5:30 PM", end: "6:30 PM" },
+      { artist: "rusowsky", stage: "Sonora", start: "6:40 PM", end: "7:40 PM" },
+      { artist: "54 Ultra", stage: "Sonora", start: "7:50 PM", end: "9:35 PM" },
+      { artist: "Mind Enterprises", stage: "Sonora", start: "9:45 PM", end: "11:00 PM" },
+      // Yuma
+      { artist: "Yamagucci", stage: "Yuma", start: "1:00 PM", end: "1:50 PM" },
+      { artist: "GENESI", stage: "Yuma", start: "2:00 PM", end: "2:50 PM" },
+      { artist: "Riordan", stage: "Yuma", start: "3:00 PM", end: "4:05 PM" },
+      { artist: "Mahmut Orhan", stage: "Yuma", start: "4:15 PM", end: "5:20 PM" },
+      { artist: "Ben Sterling", stage: "Yuma", start: "5:30 PM", end: "6:35 PM" },
+      { artist: "SOSA", stage: "Yuma", start: "6:45 PM", end: "8:05 PM" },
+      { artist: "Bedouin", stage: "Yuma", start: "8:15 PM", end: "9:35 PM" },
+      { artist: "Boys Noize", stage: "Yuma", start: "9:45 PM", end: "10:50 PM" },
+      { artist: "Armin van Buuren x Adam Beyer", stage: "Yuma", start: "11:00 PM", end: "1:00 AM" },
+      // Quasar
+      { artist: "Joezi", stage: "Quasar", start: "5:00 PM", end: "6:45 PM" },
+      { artist: "Afrojack x Shimza", stage: "Quasar", start: "7:00 PM", end: "8:45 PM" },
+      { artist: "David Guetta", stage: "Quasar", start: "9:00 PM", end: "11:00 PM" },
     ],
-    [ // SUNDAY Apr 19
-      { artist: "LE YORA", stage: "Yuma", start: "1:00 PM", end: "2:00 PM" },
-      { artist: "&friends", stage: "Yuma", start: "2:00 PM", end: "3:15 PM" },
-      { artist: "Glitterer", stage: "Sonora", start: "2:15 PM", end: "2:50 PM" },
-      { artist: "Los Retros", stage: "Sonora", start: "3:10 PM", end: "3:50 PM" },
-      { artist: "AZZECCA", stage: "Yuma", start: "3:15 PM", end: "4:30 PM" },
-      { artist: "Samia", stage: "Mojave", start: "3:30 PM", end: "4:15 PM" },
-      { artist: "BUNT.", stage: "Sahara", start: "4:00 PM", end: "5:00 PM" },
-      { artist: "Gigi Perez", stage: "Gobi", start: "4:00 PM", end: "4:50 PM" },
-      { artist: "Little Simz", stage: "Coachella Stage", start: "4:10 PM", end: "4:55 PM" },
-      { artist: "Jane Remover", stage: "Sonora", start: "4:10 PM", end: "4:50 PM" },
-      { artist: "Flowerovlove", stage: "Gobi", start: "4:25 PM", end: "5:10 PM" },
-      { artist: "MESTIZA", stage: "Yuma", start: "4:30 PM", end: "5:45 PM" },
-      { artist: "The Chats", stage: "Mojave", start: "4:40 PM", end: "5:25 PM" },
-      { artist: "Wet Leg", stage: "Outdoor Theatre", start: "4:40 PM", end: "5:30 PM" },
-      { artist: "DRAIN", stage: "Sonora", start: "5:10 PM", end: "5:50 PM" },
-      { artist: "Clipse", stage: "Coachella Stage", start: "5:25 PM", end: "6:15 PM" },
-      { artist: "Mochakk", stage: "Sahara", start: "5:20 PM", end: "6:20 PM" },
-      { artist: "Morat", stage: "Gobi", start: "5:35 PM", end: "6:25 PM" },
-      { artist: "WhoMadeWho", stage: "Yuma", start: "5:45 PM", end: "7:00 PM" },
-      { artist: "Suicidal Tendencies", stage: "Mojave", start: "5:50 PM", end: "6:40 PM" },
-      { artist: "Laufey", stage: "Outdoor Theatre", start: "6:05 PM", end: "6:55 PM" },
-      { artist: "French Police", stage: "Sonora", start: "6:10 PM", end: "6:50 PM" },
-      { artist: "Worship", stage: "Sahara", start: "6:40 PM", end: "7:40 PM" },
-      { artist: "Foster the People", stage: "Coachella Stage", start: "6:45 PM", end: "7:35 PM" },
-      { artist: "The Rapture", stage: "Gobi", start: "6:50 PM", end: "7:40 PM" },
-      { artist: "Major Lazer", stage: "Coachella Stage", start: "6:50 PM", end: "7:50 PM" },
-      { artist: "Röyksopp", stage: "Yuma", start: "7:00 PM", end: "8:30 PM" },
-      { artist: "Gigi Perez", stage: "Mojave", start: "7:05 PM", end: "7:55 PM" },
-      { artist: "Model/Actriz", stage: "Sonora", start: "7:10 PM", end: "7:55 PM" },
-      { artist: "Iggy Pop", stage: "Mojave", start: "7:10 PM", end: "8:00 PM" },
-      { artist: "BIGBANG", stage: "Outdoor Theatre", start: "7:40 PM", end: "8:30 PM" },
-      { artist: "Duke Dumont", stage: "Sahara", start: "8:05 PM", end: "9:05 PM" },
-      { artist: "COBRAH", stage: "Gobi", start: "8:05 PM", end: "8:55 PM" },
-      { artist: "Black Flag", stage: "Sonora", start: "8:20 PM", end: "9:05 PM" },
-      { artist: "Oklou", stage: "Mojave", start: "8:20 PM", end: "9:10 PM" },
-      { artist: "Young Thug", stage: "Coachella Stage", start: "8:30 PM", end: "9:20 PM" },
-      { artist: "Carlita x Josh Baker", stage: "Yuma", start: "8:30 PM", end: "10:00 PM" },
-      { artist: "Laufey", stage: "Outdoor Theatre", start: "8:40 PM", end: "9:30 PM" },
-      { artist: "FKA Twigs", stage: "Outdoor Theatre", start: "9:25 PM", end: "10:25 PM" },
-      { artist: "Tomora", stage: "Gobi", start: "9:20 PM", end: "10:25 PM" },
-      { artist: "Subtronics", stage: "Sahara", start: "9:30 PM", end: "10:30 PM" },
-      { artist: "Iggy Pop", stage: "Mojave", start: "9:35 PM", end: "10:25 PM" },
-      { artist: "RØZ", stage: "Sonora", start: "9:30 PM", end: "10:20 PM" },
+    [ // SUNDAY
+      // Coachella Stage
+      { artist: "Gabe Real", stage: "Coachella Stage", start: "2:45 PM", end: "3:30 PM" },
+      { artist: "Tijuana Panthers", stage: "Coachella Stage", start: "3:40 PM", end: "4:35 PM" },
+      { artist: "Wet Leg", stage: "Coachella Stage", start: "4:45 PM", end: "6:00 PM" },
+      { artist: "Major Lazer", stage: "Coachella Stage", start: "6:10 PM", end: "7:40 PM" },
+      { artist: "Young Thug", stage: "Coachella Stage", start: "7:50 PM", end: "9:45 PM" },
+      { artist: "Karol G", stage: "Coachella Stage", start: "9:55 PM", end: "12:00 AM" },
+      // Outdoor Theatre
+      { artist: "Juicewon", stage: "Outdoor Theatre", start: "3:00 PM", end: "3:50 PM" },
+      { artist: "Gigi Perez", stage: "Outdoor Theatre", start: "4:00 PM", end: "5:05 PM" },
+      { artist: "Clipse", stage: "Outdoor Theatre", start: "5:15 PM", end: "6:35 PM" },
+      { artist: "Foster the People", stage: "Outdoor Theatre", start: "6:45 PM", end: "8:30 PM" },
+      { artist: "Laufey", stage: "Outdoor Theatre", start: "8:40 PM", end: "10:20 PM" },
+      { artist: "BIGBANG", stage: "Outdoor Theatre", start: "10:30 PM", end: "11:50 PM" },
+      // Sahara
+      { artist: "Loboman", stage: "Sahara", start: "2:30 PM", end: "3:25 PM" },
+      { artist: "Girl Math (Vnssa x Nala)", stage: "Sahara", start: "3:35 PM", end: "4:35 PM" },
+      { artist: "BUNT.", stage: "Sahara", start: "4:45 PM", end: "6:00 PM" },
+      { artist: "Duke Dumont", stage: "Sahara", start: "6:10 PM", end: "7:15 PM" },
+      { artist: "Mochakk", stage: "Sahara", start: "7:25 PM", end: "8:55 PM" },
+      { artist: "Subtronics", stage: "Sahara", start: "9:05 PM", end: "10:35 PM" },
+      { artist: "Kaskade", stage: "Sahara", start: "10:45 PM", end: "12:00 AM" },
+      // Mojave
+      { artist: "Wyldeflower", stage: "Mojave", start: "2:30 PM", end: "3:05 PM" },
+      { artist: "Samia", stage: "Mojave", start: "3:15 PM", end: "4:15 PM" },
+      { artist: "Little Simz", stage: "Mojave", start: "4:25 PM", end: "5:25 PM" },
+      { artist: "Suicidal Tendencies", stage: "Mojave", start: "5:35 PM", end: "7:00 PM" },
+      { artist: "Iggy Pop", stage: "Mojave", start: "7:10 PM", end: "8:35 PM" },
+      { artist: "FKA Twigs", stage: "Mojave", start: "8:45 PM", end: "10:15 PM" },
+      // Gobi
+      { artist: "Flowerovlove", stage: "Gobi", start: "2:05 PM", end: "2:50 PM" },
+      { artist: "The Chats", stage: "Gobi", start: "3:00 PM", end: "3:55 PM" },
+      { artist: "COBRAH", stage: "Gobi", start: "4:05 PM", end: "5:05 PM" },
+      { artist: "Oklou", stage: "Gobi", start: "5:15 PM", end: "6:20 PM" },
+      { artist: "Black Flag", stage: "Gobi", start: "6:30 PM", end: "7:35 PM" },
+      { artist: "Tomora", stage: "Gobi", start: "7:45 PM", end: "8:55 PM" },
+      { artist: "The Rapture", stage: "Gobi", start: "9:05 PM", end: "10:20 PM" },
+      // Sonora
+      { artist: "Panda & Chok", stage: "Sonora", start: "1:00 PM", end: "1:50 PM" },
+      { artist: "Glitterer", stage: "Sonora", start: "2:00 PM", end: "3:00 PM" },
+      { artist: "Model/Actriz", stage: "Sonora", start: "3:10 PM", end: "4:10 PM" },
+      { artist: "Jane Remover", stage: "Sonora", start: "4:20 PM", end: "5:20 PM" },
+      { artist: "Los Retros", stage: "Sonora", start: "5:30 PM", end: "6:30 PM" },
+      { artist: "RØZ", stage: "Sonora", start: "6:40 PM", end: "7:50 PM" },
+      { artist: "DRAIN", stage: "Sonora", start: "8:00 PM", end: "9:00 PM" },
+      { artist: "French Police", stage: "Sonora", start: "9:10 PM", end: "10:30 PM" },
+      // Yuma
+      { artist: "LE YORA", stage: "Yuma", start: "1:00 PM", end: "1:50 PM" },
+      { artist: "AZZECCA", stage: "Yuma", start: "2:00 PM", end: "2:50 PM" },
+      { artist: "&friends", stage: "Yuma", start: "3:00 PM", end: "4:05 PM" },
+      { artist: "MESTIZA", stage: "Yuma", start: "4:15 PM", end: "5:20 PM" },
+      { artist: "Carlita x Josh Baker", stage: "Yuma", start: "5:30 PM", end: "6:50 PM" },
+      { artist: "Röyksopp", stage: "Yuma", start: "7:00 PM", end: "8:20 PM" },
+      { artist: "WhoMadeWho", stage: "Yuma", start: "8:30 PM", end: "9:50 PM" },
       { artist: "Green Velvet x AYYBO", stage: "Yuma", start: "10:00 PM", end: "12:00 AM" },
-      { artist: "Karol G", stage: "Coachella Stage", start: "10:25 PM", end: "12:00 AM" },
-      { artist: "Kaskade", stage: "Sahara", start: "10:55 PM", end: "11:55 PM" },
+      // Quasar
+      { artist: "Jazzy", stage: "Quasar", start: "4:00 PM", end: "5:45 PM" },
+      { artist: "Joy (Anonymous)", stage: "Quasar", start: "6:00 PM", end: "7:45 PM" },
+      { artist: "Fatboy Slim", stage: "Quasar", start: "8:00 PM", end: "10:00 PM" },
     ]
   ];
 
@@ -770,6 +1121,13 @@
     "Sahara|Sonora": 4,
     "Sahara|Yuma": 5,
     "Sonora|Yuma": 6,
+    "Coachella Stage|Quasar": 14,
+    "Outdoor Theatre|Quasar": 12,
+    "Sahara|Quasar": 6,
+    "Mojave|Quasar": 8,
+    "Gobi|Quasar": 9,
+    "Sonora|Quasar": 10,
+    "Yuma|Quasar": 7,
   };
 
   function getWalkTime(stageA, stageB) {
@@ -810,13 +1168,19 @@
     }
   ];
 
-  const DATES = ["2026-04-17", "2026-04-18", "2026-04-19"];
+  const WEEKENDS = [
+    { name: "Weekend 1", dates: ["2026-04-10", "2026-04-11", "2026-04-12"] },
+    { name: "Weekend 2", dates: ["2026-04-17", "2026-04-18", "2026-04-19"] }
+  ];
+  let currentWeekend = 0;
+  let DATES = WEEKENDS[0].dates;
   let currentDay = 0;
   let currentUser = null;
   let photoData = null;
 
   function isMia() {
-    return currentUser && currentUser.toLowerCase().includes("mia");
+    // Favorites feature now open to all users
+    return !!currentUser;
   }
 
   // ── FAVORITES ──
@@ -843,9 +1207,46 @@
   }
 
   // ── INIT ──
+  function selectWeekend(w) {
+    currentWeekend = w;
+    DATES = WEEKENDS[w].dates;
+    document.getElementById("week-btn-0").classList.toggle("active", w === 0);
+    document.getElementById("week-btn-1").classList.toggle("active", w === 1);
+  }
+
+  function updateDayTabs() {
+    const tabs = document.querySelectorAll(".day-tab");
+    const dayNames = ["FRI", "SAT", "SUN"];
+    const dates = DATES.map(d => {
+      const [y, m, day] = d.split("-");
+      return `Apr ${parseInt(day)}`;
+    });
+    tabs.forEach((tab, i) => {
+      tab.querySelector(".day-name").textContent = dayNames[i];
+      tab.querySelector(".day-date").textContent = dates[i];
+    });
+  }
+
+  let currentPhone = null;
+
+  function normalizePhone(raw) {
+    // Strip all non-digits
+    return (raw || "").replace(/\D/g, "");
+  }
+
   function init() {
     currentUser = localStorage.getItem("coachella_user");
-    if (currentUser) showApp();
+    currentPhone = localStorage.getItem("coachella_phone");
+    const savedWeekend = localStorage.getItem("coachella_weekend");
+    if (savedWeekend !== null) {
+      currentWeekend = parseInt(savedWeekend);
+      DATES = WEEKENDS[currentWeekend].dates;
+      selectWeekend(currentWeekend);
+    }
+    if (currentUser && currentPhone) {
+      showApp();
+      trackSession(); // re-touch session on page load
+    }
     const today = new Date().toISOString().slice(0, 10);
     const dayIndex = DATES.indexOf(today);
     if (dayIndex !== -1) currentDay = dayIndex;
@@ -853,19 +1254,39 @@
 
   function handleLogin() {
     const name = document.getElementById("name-input").value.trim();
-    if (!name) return;
+    const phoneRaw = document.getElementById("phone-input").value.trim();
+    const phone = normalizePhone(phoneRaw);
+
+    if (!name) {
+      alert("Please enter your name.");
+      return;
+    }
+    if (phone.length < 7) {
+      alert("Please enter a valid phone number.");
+      return;
+    }
+
     currentUser = name;
+    currentPhone = phone;
     localStorage.setItem("coachella_user", name);
+    localStorage.setItem("coachella_phone", phone);
+    localStorage.setItem("coachella_weekend", currentWeekend);
+    trackSession();
     showApp();
   }
 
   document.getElementById("name-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") document.getElementById("phone-input").focus();
+  });
+  document.getElementById("phone-input").addEventListener("keydown", (e) => {
     if (e.key === "Enter") handleLogin();
   });
 
   function logout() {
-    if (confirm("Switch user?")) {
+    if (confirm("Switch user or weekend?")) {
       localStorage.removeItem("coachella_user");
+      localStorage.removeItem("coachella_phone");
+      localStorage.removeItem("coachella_weekend");
       location.reload();
     }
   }
@@ -873,9 +1294,35 @@
   function showApp() {
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("app-screen").style.display = "block";
-    document.getElementById("user-name-display").textContent = "Hi, " + currentUser + " (switch)";
+    document.getElementById("user-name-display").textContent = `Hi, ${currentUser} · ${WEEKENDS[currentWeekend].name}`;
+    updateDayTabs();
     loadAlbumLink();
     switchDay(currentDay);
+    initMapInteraction();
+    restoreLineupCollapsed();
+    if (isMiabella()) showAdminPanel();
+  }
+
+  // Track session for admin panel — one doc per (weekend, phone)
+  async function trackSession() {
+    if (!currentPhone || !currentUser) return;
+    try {
+      const sessionId = `w${currentWeekend}_${currentPhone}`;
+      await db.collection("sessions").doc(sessionId).set({
+        user: currentUser,
+        phone: currentPhone,
+        weekend: currentWeekend,
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
+        userAgent: navigator.userAgent.slice(0, 100)
+      }, { merge: true });
+      console.log("Session tracked:", sessionId);
+    } catch (e) {
+      console.error("Session tracking failed:", e);
+    }
+  }
+
+  function isMiabella() {
+    return currentUser && currentUser.toLowerCase() === "miabella";
   }
 
   function switchDay(day) {
@@ -884,8 +1331,10 @@
       tab.classList.toggle("active", i === day);
     });
     renderWeather();
+    renderNowPlaying();
     renderLineup();
     renderSchedule();
+    renderStakeout();
     listenToDeals();
     listenToMoments();
   }
@@ -938,31 +1387,108 @@
   }
 
   // ── LINEUP ──
+  // Stage ordering for display
+  const STAGE_ORDER = ["Coachella Stage", "Outdoor Theatre", "Sahara", "Mojave", "Gobi", "Sonora", "Yuma", "Quasar"];
+
+  // Artists considered headliners (shown highlighted)
+  const HEADLINERS = new Set([
+    // Main headliners
+    "Sabrina Carpenter", "Anyma presents Æden", "Justin Bieber", "Karol G",
+    // Friday
+    "The xx", "Disclosure", "Moby", "Ethel Cain", "Blood Orange",
+    "Central Cee", "Sexyy Red", "Swae Lee", "Lykke Li", "Turnstile",
+    "Gordo", "PAWSA",
+    // Saturday
+    "The Strokes", "Labrinth", "David Byrne", "Interpol",
+    "Nine Inch Noize", "REZZ", "Jack White", "PinkPantheress",
+    "Morat", "Davido", "Mind Enterprises",
+    "Armin van Buuren x Adam Beyer", "Boys Noize", "David Guetta",
+    // Sunday
+    "FKA Twigs", "Iggy Pop", "Foster the People", "Laufey", "BIGBANG",
+    "Young Thug", "Major Lazer", "Wet Leg", "Clipse",
+    "Kaskade", "Subtronics", "Duke Dumont",
+    "The Rapture", "Black Flag", "Tomora",
+    "Röyksopp", "Green Velvet x AYYBO", "Fatboy Slim"
+  ]);
+
   function renderLineup() {
     const container = document.getElementById("lineup-container");
-    const dayLineup = LINEUP[currentDay];
     const showFavs = isMia();
-    let html = "";
-
     document.getElementById("fav-hint").style.display = showFavs ? "block" : "none";
 
-    for (const [stage, acts] of Object.entries(dayLineup)) {
-      html += `<div class="stage-group"><div class="stage-name">${stage}</div><div class="artist-grid">`;
-      for (const a of acts.headliners) {
-        const faved = showFavs && isFavorited(a, currentDay);
-        const tap = showFavs ? `tappable${faved ? " faved" : ""}` : "";
-        const onclick = showFavs ? ` onclick="toggleFavorite('${a.replace(/'/g, "\\'")}', ${currentDay})"` : "";
-        html += `<div class="artist-chip headliner ${tap}"${onclick}>${faved ? "★ " : ""}${a}</div>`;
-      }
-      for (const a of acts.artists) {
-        const faved = showFavs && isFavorited(a, currentDay);
-        const tap = showFavs ? `tappable${faved ? " faved" : ""}` : "";
-        const onclick = showFavs ? ` onclick="toggleFavorite('${a.replace(/'/g, "\\'")}', ${currentDay})"` : "";
-        html += `<div class="artist-chip ${tap}"${onclick}>${faved ? "★ " : ""}${a}</div>`;
+    // Group this day's set times by stage
+    const dayTimes = SET_TIMES[currentDay] || [];
+    const byStage = {};
+    for (const st of dayTimes) {
+      if (!byStage[st.stage]) byStage[st.stage] = [];
+      byStage[st.stage].push(st);
+    }
+
+    // Sort each stage by start time
+    for (const stage in byStage) {
+      byStage[stage].sort((a, b) => parseTime(a.start) - parseTime(b.start));
+    }
+
+    // Render in stage order
+    let html = "";
+    const orderedStages = STAGE_ORDER.filter(s => byStage[s]);
+    const collapsed = getCollapsedStages();
+    for (const stage of orderedStages) {
+      const stageId = stage.replace(/\s+/g, "-");
+      const isCollapsed = collapsed[stage];
+      const favCount = byStage[stage].filter(st => isFavorited(st.artist, currentDay)).length;
+      const countLabel = favCount > 0
+        ? `<span style="color:var(--teal);font-weight:700;">★${favCount}</span>`
+        : `<span style="opacity:0.5;font-weight:500;">${byStage[stage].length}</span>`;
+      html += `<div class="stage-group${isCollapsed ? " collapsed" : ""}" id="stage-${stageId}">
+        <div class="stage-name" onclick="toggleStage('${stage.replace(/'/g, "\\'")}')">
+          <span>${stage} <span style="font-size:0.75rem;">(${countLabel})</span></span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="stage-list">`;
+      const stakeouts = getStakeouts();
+      const currentStakeout = stakeouts[`${currentWeekend}_${currentDay}`];
+      for (const st of byStage[stage]) {
+        const isHead = HEADLINERS.has(st.artist);
+        const faved = showFavs && isFavorited(st.artist, currentDay);
+        const isStakeout = currentStakeout === st.artist;
+        const artistEsc = st.artist.replace(/'/g, "\\'");
+        const nameOnClick = showFavs ? ` onclick="toggleFavorite('${artistEsc}', ${currentDay})"` : "";
+        html += `<div class="timed-artist ${isHead ? "headliner" : ""} ${showFavs ? "tappable" : ""} ${faved ? "faved" : ""}">
+          <div class="ta-time">${st.start}<div class="ta-end">til ${st.end}</div></div>
+          <div class="ta-name-wrap"${nameOnClick}>
+            <div class="ta-name">${faved ? "★ " : ""}${escapeHtml(st.artist)}</div>
+          </div>
+          <button class="ta-stakeout-btn ${isStakeout ? "active" : ""}" title="Stakeout for front row" onclick="toggleStakeoutFromLineup('${artistEsc}')">🎯</button>
+        </div>`;
       }
       html += `</div></div>`;
     }
     container.innerHTML = html;
+  }
+
+  // Collapsible stage state (persisted per browser)
+  function getCollapsedStages() {
+    return JSON.parse(localStorage.getItem("coachella_collapsed_stages") || "{}");
+  }
+  function toggleStage(stage) {
+    const collapsed = getCollapsedStages();
+    collapsed[stage] = !collapsed[stage];
+    localStorage.setItem("coachella_collapsed_stages", JSON.stringify(collapsed));
+    const el = document.getElementById("stage-" + stage.replace(/\s+/g, "-"));
+    if (el) el.classList.toggle("collapsed");
+  }
+
+  function toggleLineupSection() {
+    const section = document.getElementById("lineup-section");
+    section.classList.toggle("collapsed");
+    localStorage.setItem("coachella_lineup_collapsed", section.classList.contains("collapsed") ? "1" : "0");
+  }
+
+  function restoreLineupCollapsed() {
+    if (localStorage.getItem("coachella_lineup_collapsed") === "1") {
+      document.getElementById("lineup-section").classList.add("collapsed");
+    }
   }
 
   // ── SCHEDULE (Mia only) ──
@@ -979,14 +1505,20 @@
     return timeStr;
   }
 
+  function renderTipCard(tip, isFyi) {
+    return `<div class="tip-card ${isFyi ? "fyi" : ""}">
+      <div class="tip-icon">${tip.icon}</div>
+      <div class="tip-text">
+        <div class="tip-time">${isFyi ? "FYI · " : (tip.time + " · ")}${escapeHtml(tip.title || "")}</div>
+        <div class="tip-body">${escapeHtml(tip.body)}</div>
+      </div>
+      <button class="tip-dismiss" onclick="dismissTip('${tip.id}')" title="Dismiss">×</button>
+    </div>`;
+  }
+
   function renderSchedule() {
     const section = document.getElementById("schedule-section");
     const container = document.getElementById("schedule-container");
-
-    if (!isMia()) {
-      section.style.display = "none";
-      return;
-    }
 
     section.style.display = "block";
     const favs = getFavorites();
@@ -994,38 +1526,65 @@
 
     // Get favorited artists for this day
     const myArtists = daySetTimes.filter(st => favs[`${currentDay}_${st.artist}`]);
+    myArtists.sort((a, b) => parseTime(a.start) - parseTime(b.start));
 
-    if (myArtists.length === 0) {
-      container.innerHTML = '<div class="empty-state">Tap artists in the lineup below to build your schedule!</div>';
+    // Build combined timeline: artists + tips + FYIs
+    const timeline = [];
+
+    // Artists
+    for (const a of myArtists) {
+      timeline.push({ kind: "artist", time: parseTime(a.start), data: a });
+    }
+
+    // Static tips (not dismissed)
+    for (const t of DAILY_TIPS) {
+      if (isTipDismissed(t.id)) continue;
+      timeline.push({ kind: "tip", time: parseTime(t.time), data: t });
+    }
+
+    // Dynamic FYIs (not dismissed)
+    const fyis = generateFYIs(myArtists);
+    for (const f of fyis) {
+      if (isTipDismissed(f.id)) continue;
+      timeline.push({ kind: "fyi", time: f.time, data: f });
+    }
+
+    // Sort the whole timeline by time (tips before artists at same minute)
+    timeline.sort((a, b) => {
+      if (a.time !== b.time) return a.time - b.time;
+      // artists come after tips/fyis at the same timestamp
+      const rank = { tip: 0, fyi: 0, artist: 1 };
+      return rank[a.kind] - rank[b.kind];
+    });
+
+    if (timeline.length === 0) {
+      container.innerHTML = '<div class="empty-state">Tap artists in the lineup below to build your schedule! Helpful tips will also appear here throughout the day.</div>';
       return;
     }
 
-    // Sort by start time
-    myArtists.sort((a, b) => parseTime(a.start) - parseTime(b.start));
-
     let html = "";
-    for (let i = 0; i < myArtists.length; i++) {
-      const curr = myArtists[i];
+    let prevArtist = null;
+
+    for (const item of timeline) {
+      if (item.kind === "tip") {
+        html += renderTipCard(item.data, false);
+        continue;
+      }
+      if (item.kind === "fyi") {
+        html += renderTipCard(item.data, true);
+        continue;
+      }
+
+      // Artist card
+      const curr = item.data;
       const startMin = parseTime(curr.start);
-      const endMin = parseTime(curr.end);
 
-      // Check for conflicts with previous
-      let conflict = "";
-      if (i > 0) {
-        const prev = myArtists[i - 1];
-        const prevEnd = parseTime(prev.end);
-        const walkMin = getWalkTime(prev.stage, curr.stage);
+      // Walking info between consecutive artists
+      if (prevArtist) {
+        const prevEnd = parseTime(prevArtist.end);
+        const walkMin = getWalkTime(prevArtist.stage, curr.stage);
 
-        if (startMin < prevEnd) {
-          const overlap = prevEnd - startMin;
-          conflict = `Overlaps with ${prev.artist} by ${overlap} min`;
-        } else if (startMin < prevEnd + walkMin) {
-          conflict = `Tight! Only ${startMin - prevEnd} min gap, ${walkMin} min walk`;
-        }
-
-        // Walking info between sets
-        if (prev.stage !== curr.stage) {
-          const gap = startMin - prevEnd;
+        if (prevArtist.stage !== curr.stage) {
           html += `<div class="schedule-walk">
             <div class="walk-line"></div>
             <div class="walk-info">🚶 ${walkMin} min walk → ${curr.stage}</div>
@@ -1040,22 +1599,329 @@
         }
       }
 
-      html += `<div class="schedule-card">
+      // Conflict detection
+      let conflict = "";
+      if (prevArtist) {
+        const prevEnd = parseTime(prevArtist.end);
+        const walkMin = getWalkTime(prevArtist.stage, curr.stage);
+        if (startMin < prevEnd) {
+          conflict = `Overlaps with ${prevArtist.artist} by ${prevEnd - startMin} min`;
+        } else if (startMin < prevEnd + walkMin) {
+          conflict = `Tight! Only ${startMin - prevEnd} min gap, ${walkMin} min walk`;
+        }
+      }
+
+      const stakeouts = getStakeouts();
+      const isStakeout = stakeouts[`${currentWeekend}_${currentDay}`] === curr.artist;
+      const stakeoutTag = isStakeout
+        ? `<span class="sched-stakeout-tag">🎯 STAKEOUT</span>`
+        : "";
+
+      const isLive = isCurrentlyPerforming(curr);
+      const liveBadge = isLive ? `<div class="live-badge">Live</div>` : "";
+      const artistEsc = curr.artist.replace(/'/g, "\\'");
+
+      html += `<div class="schedule-card${isLive ? " live-now" : ""}">
+        ${liveBadge}
+        <button class="sched-dismiss" title="Remove from schedule" onclick="dismissFromSchedule('${artistEsc}')">×</button>
         <div class="schedule-item">
           <div class="schedule-time">
             <div class="schedule-time-start">${curr.start.replace(":00 ", " ")}</div>
             <div class="schedule-time-end">til ${curr.end.replace(":00 ", " ")}</div>
           </div>
           <div class="schedule-details">
-            <div class="schedule-artist">${curr.artist}</div>
-            <div class="schedule-stage">${curr.stage}</div>
+            <div class="schedule-artist">${escapeHtml(curr.artist)} ${stakeoutTag}</div>
+            <div class="schedule-stage">${escapeHtml(curr.stage)}</div>
             ${conflict ? `<div class="schedule-conflict">⚠️ ${conflict}</div>` : ""}
           </div>
         </div>
       </div>`;
+
+      prevArtist = curr;
     }
 
     container.innerHTML = html;
+  }
+
+  // ── CURRENTLY PERFORMING ──
+  function getCurrentIndioMinutes() {
+    // Returns minutes since start of day in Indio time (America/Los_Angeles)
+    const now = new Date();
+    const indio = new Date(now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+    const h = indio.getHours();
+    const m = indio.getMinutes();
+    return h * 60 + m;
+  }
+
+  function getCurrentIndioDate() {
+    const now = new Date();
+    const indio = new Date(now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+    return indio.toISOString().slice(0, 10);
+  }
+
+  function isCurrentlyPerforming(setTime) {
+    // Only show live if today in Indio is actually the festival day we're viewing
+    const todayIndio = getCurrentIndioDate();
+    if (todayIndio !== DATES[currentDay]) return false;
+    const nowMin = getCurrentIndioMinutes();
+    const startMin = parseTime(setTime.start);
+    const endMin = parseTime(setTime.end);
+    // Handle "after midnight" sets where end > 24*60
+    return nowMin >= startMin && nowMin < endMin;
+  }
+
+  function renderNowPlaying() {
+    const container = document.getElementById("np-list");
+    if (!container) return;
+    const todayIndio = getCurrentIndioDate();
+    const isToday = todayIndio === DATES[currentDay];
+    const nowMin = getCurrentIndioMinutes();
+
+    let html = "";
+    for (const stage of STAGE_ORDER) {
+      const stageSets = SET_TIMES[currentDay].filter(st => st.stage === stage);
+      let currentArtist = null;
+      if (isToday) {
+        currentArtist = stageSets.find(st => {
+          const startMin = parseTime(st.start);
+          const endMin = parseTime(st.end);
+          return nowMin >= startMin && nowMin < endMin;
+        });
+      }
+      const shortStage = stage.replace("Coachella Stage", "Main")
+                              .replace("Outdoor Theatre", "Outdoor");
+      if (currentArtist) {
+        html += `<div class="np-row">
+          <div class="np-stage">${shortStage}</div>
+          <div class="np-artist">${escapeHtml(currentArtist.artist)}</div>
+        </div>`;
+      } else {
+        html += `<div class="np-row">
+          <div class="np-stage">${shortStage}</div>
+          <div class="np-artist empty">—</div>
+        </div>`;
+      }
+    }
+    container.innerHTML = html;
+  }
+
+  // Refresh now-playing every minute
+  setInterval(() => {
+    if (currentUser) renderNowPlaying();
+  }, 60000);
+
+  // Auto-refresh live indicators every 60s
+  setInterval(() => {
+    if (currentUser) {
+      renderSchedule();
+    }
+  }, 60000);
+
+  // ── STAKEOUT ──
+  function getStakeouts() {
+    return JSON.parse(localStorage.getItem("coachella_stakeouts") || "{}");
+  }
+  function setStakeout(artist) {
+    const stakeouts = getStakeouts();
+    const key = `${currentWeekend}_${currentDay}`;
+    stakeouts[key] = artist;
+    localStorage.setItem("coachella_stakeouts", JSON.stringify(stakeouts));
+    renderStakeout();
+    renderLineup();
+  }
+  function removeStakeout() {
+    const stakeouts = getStakeouts();
+    const key = `${currentWeekend}_${currentDay}`;
+    delete stakeouts[key];
+    localStorage.setItem("coachella_stakeouts", JSON.stringify(stakeouts));
+    renderStakeout();
+    renderLineup();
+  }
+
+  function dismissFromSchedule(artist) {
+    // Remove from favorites, which also removes from schedule + lineup star
+    const favs = getFavorites();
+    delete favs[`${currentDay}_${artist}`];
+    localStorage.setItem("coachella_favs", JSON.stringify(favs));
+    // Also clear stakeout if this was the stakeout pick
+    const stakeouts = getStakeouts();
+    const key = `${currentWeekend}_${currentDay}`;
+    if (stakeouts[key] === artist) {
+      delete stakeouts[key];
+      localStorage.setItem("coachella_stakeouts", JSON.stringify(stakeouts));
+    }
+    renderLineup();
+    renderSchedule();
+    renderStakeout();
+  }
+
+  function toggleStakeoutFromLineup(artist) {
+    const stakeouts = getStakeouts();
+    const key = `${currentWeekend}_${currentDay}`;
+    if (stakeouts[key] === artist) {
+      delete stakeouts[key];
+    } else {
+      stakeouts[key] = artist;
+    }
+    localStorage.setItem("coachella_stakeouts", JSON.stringify(stakeouts));
+    renderStakeout();
+    renderLineup();
+    renderSchedule();
+  }
+
+  function getArrivalAdvice(st) {
+    const isHead = HEADLINERS.has(st.artist);
+    const startMin = parseTime(st.start);
+    // Rough tier by time of day and headliner status
+    if (isHead && startMin >= 21*60) {
+      return {
+        arrival: "Arrive 2-3 hours early",
+        advice: "This is a headliner set — for front barricade you'll need to camp out from when the previous act starts. Bring water, sunscreen (if daytime), a portable fan, and snacks. Do NOT leave the rail once you have your spot."
+      };
+    } else if (isHead) {
+      return {
+        arrival: "Arrive 60-90 min early",
+        advice: "Popular main-stage act. Head to the front and stake out a spot one set before this one ends. Watch the previous artist to hold your place."
+      };
+    } else if (startMin >= 20*60) {
+      return {
+        arrival: "Arrive 45-60 min early",
+        advice: "Prime-time slot — show up during the previous set and work your way toward the front. Find the tallest person to use as a landmark if you step away."
+      };
+    } else {
+      return {
+        arrival: "Arrive 20-30 min early",
+        advice: "Mid-afternoon crowds are lighter. You can walk right up close, just grab a spot a song or two before they start."
+      };
+    }
+  }
+
+  function renderStakeout() {
+    const container = document.getElementById("stakeout-container");
+    const stakeouts = getStakeouts();
+    const key = `${currentWeekend}_${currentDay}`;
+    const picked = stakeouts[key];
+
+    if (!picked) {
+      container.innerHTML = '<div class="stakeout-picker-hint">Tap any ⭐ favorited artist below, then tap "Stakeout" to plan your front-row pick for the day. One pick per day.</div>';
+      return;
+    }
+
+    // Find the set time for the picked artist
+    const st = SET_TIMES[currentDay].find(s => s.artist === picked);
+    if (!st) {
+      container.innerHTML = '<div class="stakeout-picker-hint">Stakeout artist no longer in schedule. <button class="stakeout-remove" onclick="removeStakeout()">Clear</button></div>';
+      return;
+    }
+
+    const { arrival, advice } = getArrivalAdvice(st);
+    container.innerHTML = `
+      <div class="stakeout-card">
+        <div class="stakeout-artist">🎯 ${escapeHtml(st.artist)}</div>
+        <div class="stakeout-stage">${escapeHtml(st.stage)} · ${st.start} – ${st.end}</div>
+        <div class="stakeout-arrival">${arrival}</div>
+        <div class="stakeout-advice">${advice}</div>
+        <button class="stakeout-remove" onclick="removeStakeout()">Change pick</button>
+      </div>`;
+  }
+
+  // ── TIPS & FYIs ──
+  const DAILY_TIPS = [
+    { id: "tip-gates",    time: "2:00 PM",  icon: "💧", title: "Hydrate + Fuel Up", body: "Gates open! Fill up at the nearest water refill station — stay ahead of the heat. Eat a solid meal before 4pm to avoid the dinner rush." },
+    { id: "tip-art",      time: "3:30 PM",  icon: "🎨", title: "Explore Art", body: "Crowd is still thin — perfect time to walk through the art installations. The Spectra tower and desert sculptures photograph best in this light." },
+    { id: "tip-photo",    time: "5:00 PM",  icon: "📸", title: "Photo Window", body: "Golden hour starts around 6pm. Head toward the Ferris Wheel or the open polo field for epic photos — the light at Coachella at sunset is unmatched." },
+    { id: "tip-sunset",   time: "6:45 PM",  icon: "🌅", title: "Sunset", body: "Sunset in Indio is around 7:10pm. Grab a spot facing west (Coachella Courtyard or the Yuma area) for the best sunset glow on the mountains." },
+    { id: "tip-dinner",   time: "7:30 PM",  icon: "🍔", title: "Dinner Break", body: "Ideal dinner break — food lines are shorter before 8pm. The Terrace and Indio Central Market have the best variety. Grab food now before headliner crowds." },
+    { id: "tip-water2",   time: "9:00 PM",  icon: "💦", title: "Refill Water", body: "Refill your water before the headliners! Lines at stations near main stages get insane once the big acts start." },
+    { id: "tip-jacket",   time: "10:30 PM", icon: "🌙", title: "Layer Up", body: "Night mode activated — temperature drops fast. If you packed a light jacket, now's the time to grab it from your car or locker." },
+    { id: "tip-afterparty", time: "12:00 AM", icon: "🎧", title: "After Hours", body: "Headliner's done but Yuma and Quasar keep going until close. Perfect time to decompress with house/techno if you still have energy." },
+  ];
+
+  // Dismissed tips (per weekend+day)
+  function getDismissedTips() {
+    return JSON.parse(localStorage.getItem("coachella_dismissed_tips") || "{}");
+  }
+  function isTipDismissed(tipId) {
+    const key = `${currentWeekend}_${currentDay}_${tipId}`;
+    return !!getDismissedTips()[key];
+  }
+  function dismissTip(tipId) {
+    const dismissed = getDismissedTips();
+    const key = `${currentWeekend}_${currentDay}_${tipId}`;
+    dismissed[key] = true;
+    localStorage.setItem("coachella_dismissed_tips", JSON.stringify(dismissed));
+    renderSchedule();
+  }
+
+  function generateFYIs(myFavs) {
+    const fyis = [];
+    if (!myFavs || myFavs.length < 2) return fyis;
+
+    for (let i = 0; i < myFavs.length - 1; i++) {
+      const curr = myFavs[i];
+      const next = myFavs[i + 1];
+      const currEnd = parseTime(curr.end);
+      const nextStart = parseTime(next.start);
+      const walkMin = getWalkTime(curr.stage, next.stage);
+      const gap = nextStart - currEnd;
+      const fyiId = `fyi-${curr.artist}-${next.artist}`.replace(/\s+/g, "_");
+      const anchorTime = currEnd; // place the FYI right after curr ends
+
+      if (gap < 0) {
+        const leaveEarly = Math.abs(gap) + walkMin;
+        fyis.push({
+          id: fyiId, time: anchorTime, icon: "⚡", title: "Heads up!",
+          body: `Leave ${leaveEarly} min before ${curr.artist} ends to catch ${next.artist} on time at ${next.stage}.`
+        });
+      } else if (gap < walkMin + 5) {
+        fyis.push({
+          id: fyiId, time: anchorTime, icon: "🏃", title: "Tight window",
+          body: `Only ${gap} min between ${curr.artist} and ${next.artist} — you'll need ${walkMin} min to walk to ${next.stage}. Leave a song early!`
+        });
+      } else if (gap > 45) {
+        fyis.push({
+          id: fyiId, time: anchorTime, icon: "🍕", title: "Break opportunity",
+          body: `You've got ${gap} min between ${curr.artist} and ${next.artist} — perfect time to grab food, refill water, or rest your legs.`
+        });
+      }
+    }
+    return fyis;
+  }
+
+  // ── ADMIN PANEL (miabella only) ──
+  async function showAdminPanel() {
+    document.getElementById("admin-section").style.display = "block";
+    const container = document.getElementById("admin-container");
+    container.innerHTML = '<div class="empty-state">Loading live users...</div>';
+
+    try {
+      const snapshot = await db.collection("sessions").get();
+      const byWeekend = [[], []];
+      snapshot.forEach(doc => {
+        const d = doc.data();
+        if (d.weekend === 0 || d.weekend === 1) byWeekend[d.weekend].push(d);
+      });
+
+      let html = "";
+      for (let w = 0; w < 2; w++) {
+        const sessions = byWeekend[w];
+        const uniqueDevices = sessions.length; // one doc per (weekend, phone)
+        const userList = sessions.map(s => {
+          const when = s.lastSeen ? s.lastSeen.toDate().toLocaleString() : "—";
+          return `${escapeHtml(s.user)} · ${when}`;
+        });
+        html += `<div class="admin-card">
+          <div class="admin-label">${WEEKENDS[w].name}</div>
+          <div class="admin-count">${uniqueDevices}</div>
+          <div class="admin-label">Unique devices logged in</div>
+          <div class="admin-users">${userList.join("<br>") || "None yet"}</div>
+        </div>`;
+      }
+      container.innerHTML = html;
+    } catch (e) {
+      console.error("Admin panel error:", e);
+      container.innerHTML = '<div class="empty-state">Could not load user data. Error: ' + escapeHtml(e.message) + '</div>';
+    }
   }
 
   // ── DEALS / PRICE TRACKER ──
@@ -1097,13 +1963,34 @@
     if (!itemName || isNaN(price) || price <= 0) return;
 
     try {
-      await db.collection("deals").add({
-        category, item: itemName, price, zone,
-        user: currentUser,
-        votes: 1,
-        voters: [currentUser],
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      // Check if an identical deal exists (same item, price, zone)
+      const dupe = allDeals.find(d =>
+        d.item.toLowerCase() === itemName.toLowerCase() &&
+        Math.abs(d.price - price) < 0.01 &&
+        d.zone === zone
+      );
+
+      if (dupe) {
+        // Confirm the existing deal instead of adding a duplicate
+        const voters = dupe.voters || [];
+        if (voters.includes(currentUser)) {
+          alert("You already confirmed this price!");
+          return;
+        }
+        await db.collection("deals").doc(dupe.id).update({
+          votes: firebase.firestore.FieldValue.increment(1),
+          voters: firebase.firestore.FieldValue.arrayUnion(currentUser)
+        });
+      } else {
+        // New unique submission
+        await db.collection("deals").add({
+          category, item: itemName, price, zone,
+          user: currentUser,
+          votes: 1,
+          voters: [currentUser],
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
       document.getElementById("deal-item-name").value = "";
       document.getElementById("deal-price").value = "";
     } catch (e) {
@@ -1132,11 +2019,23 @@
 
   async function voteDeal(id) {
     try {
+      const deal = allDeals.find(d => d.id === id);
+      if (!deal) return;
+      const voters = deal.voters || [];
       const ref = db.collection("deals").doc(id);
-      await ref.update({
-        votes: firebase.firestore.FieldValue.increment(1),
-        voters: firebase.firestore.FieldValue.arrayUnion(currentUser)
-      });
+      if (voters.includes(currentUser)) {
+        // Already voted — unconfirm
+        await ref.update({
+          votes: firebase.firestore.FieldValue.increment(-1),
+          voters: firebase.firestore.FieldValue.arrayRemove(currentUser)
+        });
+      } else {
+        // New confirm
+        await ref.update({
+          votes: firebase.firestore.FieldValue.increment(1),
+          voters: firebase.firestore.FieldValue.arrayUnion(currentUser)
+        });
+      }
     } catch (e) { console.error("Vote error:", e); }
   }
 
@@ -1184,17 +2083,22 @@
     let html = "";
     for (const d of deals) {
       const isCheapest = d.price === cheapestPrices[d.item.toLowerCase()];
-      const badge = isCheapest ? '<span class="deal-badge">CHEAPEST</span>' : "";
       const v = d.votes || 1;
+      const voters = d.voters || [];
+      const userVoted = voters.includes(currentUser);
+      const isConfirmed = v >= 2;
+      const badges = `${isCheapest ? '<span class="deal-badge">CHEAPEST</span>' : ""}${isConfirmed ? '<span class="deal-badge" style="background:var(--sunset-orange);">CONFIRMED ×'+v+'</span>' : ""}`;
       const time = d.createdAt ? d.createdAt.toDate().toLocaleString() : "";
+      const voteIcon = userVoted ? "✅" : "👍";
+      const voteTitle = userVoted ? "You confirmed this — tap to unconfirm" : "Tap to confirm this price";
       html += `<div class="deal-card${isCheapest ? " cheapest" : ""}">
         <div class="deal-price">$${d.price.toFixed(2)}</div>
         <div class="deal-info">
-          <div class="deal-item">${escapeHtml(d.item)}${badge}</div>
+          <div class="deal-item">${escapeHtml(d.item)}${badges}</div>
           <div class="deal-vendor">${escapeHtml(d.zone)}</div>
-          <div class="deal-meta">${escapeHtml(d.user)} &middot; ${time} &middot; ${v} confirm${v !== 1 ? "s" : ""}
-            <span style="cursor:pointer;margin-left:4px" onclick="voteDeal('${d.id}')">👍</span>
-            <span style="cursor:pointer;margin-left:2px" onclick="deleteDeal('${d.id}')">🗑️</span>
+          <div class="deal-meta">by ${escapeHtml(d.user)} &middot; ${time}
+            <span style="cursor:pointer;margin-left:6px" title="${voteTitle}" onclick="voteDeal('${d.id}')">${voteIcon}</span>
+            <span style="cursor:pointer;margin-left:4px" title="Delete" onclick="deleteDeal('${d.id}')">🗑️</span>
           </div>
         </div>
         <a href="${getDirectionsUrl(d.zone)}" target="_blank" rel="noopener" class="deal-directions">Directions</a>
@@ -1204,33 +2108,199 @@
     updateMapPrices(deals);
   }
 
-  function updateMapPrices(deals) {
-    const zonePrices = {};
-    for (const d of deals) {
-      if (!zonePrices[d.zone] || d.price < zonePrices[d.zone]) {
-        zonePrices[d.zone] = d.price;
-      }
+  function updateMapPrices(deals) { /* no-op now that map is an image */ }
+
+  // ── ZOOMABLE VENUE MAP ──
+  let mapScale = 1, mapX = 0, mapY = 0;
+  let pinchStartDist = 0, pinchStartScale = 1;
+  let panStart = null;
+
+  function applyMapTransform() {
+    const inner = document.getElementById("fest-map-inner");
+    if (inner) inner.style.transform = `translate(${mapX}px, ${mapY}px) scale(${mapScale})`;
+  }
+
+  function mapZoom(factor) {
+    const wrap = document.getElementById("fest-map-wrap");
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    const cx = rect.width / 2, cy = rect.height / 2;
+    // Zoom around center
+    const newScale = Math.max(1, Math.min(5, mapScale * factor));
+    mapX = cx - (cx - mapX) * (newScale / mapScale);
+    mapY = cy - (cy - mapY) * (newScale / mapScale);
+    mapScale = newScale;
+    clampMap();
+    applyMapTransform();
+  }
+
+  function mapReset() {
+    mapScale = 1; mapX = 0; mapY = 0;
+    applyMapTransform();
+  }
+
+  function clampMap() {
+    const wrap = document.getElementById("fest-map-wrap");
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    const maxX = 0, minX = rect.width * (1 - mapScale);
+    const maxY = 0, minY = rect.height * (1 - mapScale);
+    mapX = Math.max(minX, Math.min(maxX, mapX));
+    mapY = Math.max(minY, Math.min(maxY, mapY));
+  }
+
+  // ── YOU ARE HERE (GPS → map pixels) ──
+  // Calibration: approximate GPS bounds of the venue map image
+  // Top-left (NW corner) and bottom-right (SE corner) of the image
+  const MAP_BOUNDS = {
+    north: 33.6850, // top edge latitude
+    south: 33.6760, // bottom edge latitude
+    west:  -116.2410, // left edge longitude
+    east:  -116.2300  // right edge longitude
+  };
+
+  let locationWatchId = null;
+
+  function gpsToMapPercent(lat, lng) {
+    // Check if inside bounds (with a small buffer)
+    const b = 0.003;
+    if (lat < MAP_BOUNDS.south - b || lat > MAP_BOUNDS.north + b ||
+        lng < MAP_BOUNDS.west - b || lng > MAP_BOUNDS.east + b) {
+      return null; // outside festival grounds
     }
-    document.querySelectorAll(".map-vendor").forEach(el => {
-      const zone = el.getAttribute("onclick")?.match(/'(.+?)'/)?.[1];
-      if (zone && zonePrices[zone] !== undefined) {
-        const existing = el.querySelector(".map-price");
-        if (existing) existing.remove();
-        const tag = document.createElement("div");
-        tag.className = "map-price";
-        tag.textContent = `$${zonePrices[zone].toFixed(2)}`;
-        el.appendChild(tag);
+    const x = ((lng - MAP_BOUNDS.west) / (MAP_BOUNDS.east - MAP_BOUNDS.west)) * 100;
+    const y = ((MAP_BOUNDS.north - lat) / (MAP_BOUNDS.north - MAP_BOUNDS.south)) * 100;
+    return { x, y };
+  }
+
+  function updateLocationDot(position) {
+    const { latitude, longitude } = position.coords;
+    const dot = document.getElementById("you-are-here");
+    if (!dot) return;
+
+    const pct = gpsToMapPercent(latitude, longitude);
+    if (!pct) {
+      dot.style.display = "none";
+      return;
+    }
+    dot.style.display = "block";
+    dot.style.left = pct.x + "%";
+    dot.style.top = pct.y + "%";
+  }
+
+  function enableLocation() {
+    if (!navigator.geolocation) {
+      alert("Geolocation is not supported by your browser.");
+      return;
+    }
+    const btn = document.getElementById("loc-btn");
+    btn.textContent = "…";
+
+    // Stop any existing watch
+    if (locationWatchId !== null) {
+      navigator.geolocation.clearWatch(locationWatchId);
+      locationWatchId = null;
+    }
+
+    locationWatchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        updateLocationDot(pos);
+        btn.textContent = "📍";
+        btn.style.background = "var(--teal)";
+        btn.style.color = "#000";
+      },
+      (err) => {
+        console.error("Geolocation error:", err);
+        btn.textContent = "📍";
+        if (err.code === 1) alert("Location permission denied. Enable it in your browser settings.");
+        else alert("Could not get your location. Make sure GPS is enabled.");
+      },
+      { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+    );
+  }
+
+  function initMapInteraction() {
+    const wrap = document.getElementById("fest-map-wrap");
+    if (!wrap) return;
+
+    // Touch events
+    wrap.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchStartDist = Math.sqrt(dx*dx + dy*dy);
+        pinchStartScale = mapScale;
+      } else if (e.touches.length === 1) {
+        panStart = { x: e.touches[0].clientX - mapX, y: e.touches[0].clientY - mapY };
       }
+    }, { passive: true });
+
+    wrap.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        mapScale = Math.max(1, Math.min(5, pinchStartScale * (dist / pinchStartDist)));
+        clampMap();
+        applyMapTransform();
+      } else if (e.touches.length === 1 && panStart && mapScale > 1) {
+        mapX = e.touches[0].clientX - panStart.x;
+        mapY = e.touches[0].clientY - panStart.y;
+        clampMap();
+        applyMapTransform();
+      }
+    }, { passive: false });
+
+    wrap.addEventListener("touchend", () => { panStart = null; });
+
+    // Mouse events
+    wrap.addEventListener("mousedown", (e) => {
+      panStart = { x: e.clientX - mapX, y: e.clientY - mapY };
     });
+    window.addEventListener("mousemove", (e) => {
+      if (!panStart || mapScale <= 1) return;
+      mapX = e.clientX - panStart.x;
+      mapY = e.clientY - panStart.y;
+      clampMap();
+      applyMapTransform();
+    });
+    window.addEventListener("mouseup", () => { panStart = null; });
+
+    // Wheel zoom
+    wrap.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      mapZoom(e.deltaY < 0 ? 1.15 : 1/1.15);
+    }, { passive: false });
   }
 
   // ── SHARED ALBUM ──
+  let currentAlbumType = "google";
+
+  function setAlbumType(type) {
+    currentAlbumType = type;
+    document.querySelectorAll(".album-type-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-type") === type);
+    });
+    const input = document.getElementById("album-url-input");
+    const help = document.getElementById("album-help");
+    if (type === "google") {
+      input.placeholder = "https://photos.app.goo.gl/...";
+      help.textContent = "Open Google Photos → Library → New shared album → Share → Copy link, then paste above.";
+    } else {
+      input.placeholder = "https://www.icloud.com/sharedalbum/...";
+      help.textContent = "In Photos app → create a Shared Album → tap Share → Public Website → Copy Link, then paste above.";
+    }
+  }
+
   function loadAlbumLink() {
     const url = localStorage.getItem("coachella_album");
+    const type = localStorage.getItem("coachella_album_type") || "google";
     if (url) {
-      document.getElementById("album-link").href = url;
-      document.getElementById("album-link").style.display = "flex";
-      document.getElementById("album-link").innerHTML = '📸 Open Shared Album';
+      const linkEl = document.getElementById("album-link");
+      linkEl.href = url;
+      linkEl.style.display = "flex";
+      linkEl.innerHTML = type === "iphone" ? '📱 Open iCloud Album' : '📷 Open Google Photos Album';
       document.getElementById("album-setup").innerHTML = '<button class="album-change" onclick="resetAlbumLink()">Change album link</button>';
     }
   }
@@ -1238,15 +2308,13 @@
     const url = document.getElementById("album-url-input").value.trim();
     if (!url) return;
     localStorage.setItem("coachella_album", url);
+    localStorage.setItem("coachella_album_type", currentAlbumType);
     loadAlbumLink();
   }
   function resetAlbumLink() {
     localStorage.removeItem("coachella_album");
-    document.getElementById("album-link").style.display = "none";
-    document.getElementById("album-setup").innerHTML = `
-      <div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.75rem;">Paste your shared Google Photos album link</div>
-      <input type="url" id="album-url-input" placeholder="https://photos.app.goo.gl/..." style="width:100%; padding:0.75rem; border:1px solid var(--input-border); border-radius:12px; background:var(--input-bg); color:var(--text-primary); font-family:'Outfit',sans-serif; font-size:0.9rem; outline:none;">
-      <button class="save-moment-btn" onclick="saveAlbumLink()" style="margin-top:0.75rem;">Save Link</button>`;
+    localStorage.removeItem("coachella_album_type");
+    location.reload();
   }
 
   // ── PHOTO / MOMENTS (Firebase) ──
